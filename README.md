@@ -4,7 +4,7 @@
 # 🚀 About Me  
 💻 Second-Year Computer Science & Engineering Student  
 🌱 Passionate about coding, problem-solving & building cool projects  
-📚 Currently learning **C++** and **Python** while improving my **Machine Learning**  
+📚 Currently learning **C++** and **Python** while improving my **Machine Learning** skills
 ✨ Always curious, always learning!  
 
 
