@@ -1,207 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="DEVANSH CHAUHAN — F1 Pit Wall Header">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 348" width="1200" height="348" role="img" aria-label="DEVANSH CHAUHAN — Grand Prix Pit Wall">
   
   <defs>
     <pattern id="hdr-carbon" width="8" height="8" patternUnits="userSpaceOnUse">
-      <rect width="8" height="8" fill="#080b10"/>
+      <rect width="8" height="8" fill="#07090e"/>
       <rect width="4" height="4" fill="#0d121a"/>
       <rect x="4" y="4" width="4" height="4" fill="#0d121a"/>
-      <rect x="4" width="4" height="4" fill="#0a0e15"/>
-      <rect y="4" width="4" height="4" fill="#0a0e15"/>
+      <rect x="4" width="4" height="4" fill="#090d14"/>
+      <rect y="4" width="4" height="4" fill="#090d14"/>
     </pattern>
-    <linearGradient id="hdr-redline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#ff1e00"/>
-      <stop offset="55%" stop-color="#ff4b33"/>
-      <stop offset="85%" stop-color="#a855f7"/>
+    <linearGradient id="hdr-stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#e10600"/>
+      <stop offset="55%" stop-color="#ff3b2f"/>
+      <stop offset="85%" stop-color="#ffd600"/>
       <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hdr-topglow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0.16"/>
-      <stop offset="50%" stop-color="#0d121a" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.12"/>
-    </linearGradient>
-    <filter id="hdr-glow-red" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="hdr-glow-red" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="3.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="hdr-glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.8" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="hdr-glow-purple" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.8" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="hdr-glow-cyan" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <defs>
-    <clipPath id="hdr-clip"><rect width="1200" height="320" rx="18"/></clipPath>
+    <clipPath id="hdr-clip"><rect width="1200" height="348" rx="18"/></clipPath>
     <linearGradient id="hdr-sheen" x1="-100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-100%;200%" dur="4.8s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;300%" dur="4.8s" repeatCount="indefinite"/>
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;200%" dur="4.4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;300%" dur="4.4s" repeatCount="indefinite"/>
     </linearGradient>
-    <radialGradient id="hdr-rad-red" cx="12%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#ff1e00" stop-opacity="0"/>
+    <radialGradient id="hdr-r1" cx="12%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#e10600" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e10600" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hdr-rad-cyan" cx="88%" cy="80%" r="42%">
+    <radialGradient id="hdr-r2" cx="88%" cy="76%" r="45%">
       <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <g clip-path="url(#hdr-clip)">
-    <!-- Carbon Fiber Chassis -->
-    <rect width="1200" height="320" fill="url(#hdr-carbon)"/>
-    <rect width="1200" height="320" fill="url(#hdr-rad-red)"/>
-    <rect width="1200" height="320" fill="url(#hdr-rad-cyan)"/>
+    <rect width="1200" height="348" fill="url(#hdr-carbon)"/>
+    <rect width="1200" height="348" fill="url(#hdr-r1)"/>
+    <rect width="1200" height="348" fill="url(#hdr-r2)"/>
 
-    <!-- Diagonal Livery Speed Slashes -->
-    <polygon points="820,0 872,0 742,320 690,320" fill="#ff1e00" opacity="0.09"/>
-    <polygon points="884,0 906,0 776,320 754,320" fill="#ffffff" opacity="0.03"/>
-    <polygon points="916,0 932,0 802,320 786,320" fill="#00e5ff" opacity="0.06"/>
+    <!-- Livery Speed Slashes -->
+    <polygon points="810,0 870,0 732,348 672,348" fill="#e10600" opacity="0.10"/>
+    <polygon points="882,0 902,0 764,348 744,348" fill="#ffffff" opacity="0.04"/>
+    <polygon points="914,0 930,0 792,348 776,348" fill="#ffd600" opacity="0.06"/>
 
-    <!-- Ghost Car Number Watermark -->
-    <text x="645" y="182" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="168" font-weight="900" font-style="italic"
+    <!-- Ghost Racecar Silhouette + #43 -->
+    <text x="635" y="182" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="168" font-weight="900" font-style="italic"
           fill="#ffffff" opacity="0.035" letter-spacing="-6">43</text>
 
-    <!-- Subtle Technical Hairline Grid -->
-    <g stroke="#1b2432" stroke-width="1" opacity="0.45">
+    <!-- Hairline Grid -->
+    <g stroke="#1b2434" stroke-width="1" opacity="0.5">
       <line x1="0" y1="38" x2="1200" y2="38"/>
-      <line x1="0" y1="205" x2="1200" y2="205"/>
-      <line x1="876" y1="38" x2="876" y2="205"/>
+      <line x1="0" y1="216" x2="1200" y2="216"/>
+      <line x1="876" y1="38" x2="876" y2="216"/>
     </g>
 
-    <!-- Top Broadcast Bar -->
-    <rect width="1200" height="38" fill="#06090e" opacity="0.92"/>
-    <rect x="0" y="0" width="8" height="38" fill="#ff1e00"/>
-    <circle cx="28" cy="19" r="4.5" fill="#ff1e00">
-      <animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/>
+    <!-- Top Live Rail -->
+    <rect width="1200" height="38" fill="#05070b" opacity="0.94"/>
+    <rect width="8" height="38" fill="#e10600"/>
+    <circle cx="28" cy="19" r="4.5" fill="#e10600" filter="url(#hdr-glow-red)">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
     </circle>
-    <text x="42" y="23.5" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#f3f6fb" letter-spacing="2">
-      PIT WALL LIVE  //  SCUDERIA DEV
+    <text x="42" y="23.5" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.2" font-weight="800" fill="#f4f7fb" letter-spacing="2">
+      GRAND PRIX // PIT WALL LIVE
     </text>
-    <text x="360" y="23.5" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" fill="#8b98ac" letter-spacing="1.4">
-      IND · CSE (AI/ML) · SYSTEMS &amp; TELEMETRY
+    <text x="372" y="23.5" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.8" fill="#8f9eb5" letter-spacing="1.4">
+      C++ · PYTHON · SYSTEMS · F1 ML
     </text>
-    <text x="1170" y="23.5" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" fill="#00e676" letter-spacing="1.2">
-      ● 9 REPOS · 166 COMMITS/YR · 2026-12-23
+    <text x="1170" y="23.5" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.8" fill="#00e676" letter-spacing="1.1">
+      ● 9 REPOS · 168 COMMITS/YR · 2026-12-23
     </text>
 
-    <!-- Car Number Badge -->
-    <g transform="translate(52, 60)">
-      <polygon points="8,0 66,0 56,56 0,56" fill="#ff1e00"/>
-      <polygon points="68,0 74,0 64,56 58,56" fill="#a855f7"/>
-      <text x="33" y="40" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="30" font-weight="900"
-            font-style="italic" fill="#ffffff" letter-spacing="-1">43</text>
+    <!-- Car #43 Badge -->
+    <g transform="translate(52, 62)">
+      <polygon points="8,0 66,0 56,56 0,56" fill="#e10600"/>
+      <polygon points="68,0 75,0 65,56 58,56" fill="#ffd600"/>
+      <text x="33" y="40" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">43</text>
     </g>
 
-    <!-- Driver Title + Metallic Sweep -->
-    <text x="142" y="106" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="56" font-weight="900" font-style="italic"
-          fill="#f3f6fb" letter-spacing="2.2">DEVANSH CHAUHAN</text>
-    <text x="142" y="106" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="56" font-weight="900" font-style="italic"
-          fill="url(#hdr-sheen)" letter-spacing="2.2">DEVANSH CHAUHAN</text>
+    <text x="142" y="108" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="56" font-weight="900" font-style="italic" fill="#f4f7fb" letter-spacing="2.2">DEVANSH CHAUHAN</text>
+    <text x="142" y="108" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="56" font-weight="900" font-style="italic" fill="url(#hdr-sheen)" letter-spacing="2.2">DEVANSH CHAUHAN</text>
 
-    <!-- Role Ribbon -->
-    <rect x="144" y="118" width="4" height="17" fill="#ff1e00"/>
-    <text x="157" y="131" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13.5" font-weight="700" fill="#8b98ac" letter-spacing="1.8">
-      DEV <tspan fill="#ff1e00">//</tspan> SOFTWARE &amp; ML ENGINEER <tspan fill="#00e5ff">//</tspan> SECOND-YEAR CSE @ INDIA
+    <rect x="144" y="121" width="4" height="16" fill="#e10600"/>
+    <text x="157" y="134" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#8f9eb5" letter-spacing="1.7">
+      DEV <tspan fill="#e10600">//</tspan> SYSTEMS &amp; APPLIED ML ENGINEER <tspan fill="#ffd600">//</tspan> SECOND-YEAR CSE @ INDIA
     </text>
 
-    <!-- Team Radio Console Box -->
-    <rect x="52" y="156" width="796" height="38" rx="6" fill="#0b1018" stroke="#303d52" stroke-width="1"/>
-    <rect x="52" y="156" width="4" height="38" rx="2" fill="#00e5ff"/>
-    <text x="832" y="179" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700"
-          fill="#5a6679" letter-spacing="1.5">TEAM RADIO</text>
-    <text x="72" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="600" fill="#00e5ff" letter-spacing="0.4" opacity="1">&gt; STATUS: EXCAVATING LEGACY C WITH EXHUME [TREE-SITTER]<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0"/></text><text x="72" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="600" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; ML TELEMETRY: F1 PIT STOP PREDICTOR · ROC-AUC 0.994<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0"/></text><text x="72" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="600" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; BANDWIDTH: NEURAL-CAST · 98% REDUCTION (&lt;20 KBPS)<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0"/></text><text x="72" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="600" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; OBJECTIVE: SUMMER 2028 SWE INTERNSHIP · EUROPE<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1"/></text>
+    <!-- Team Radio Bar -->
+    <rect x="52" y="162" width="796" height="39" rx="6" fill="#080c13" stroke="#34435c"/>
+    <rect x="52" y="162" width="4" height="39" rx="2" fill="#00e5ff"/>
+    <text x="832" y="185" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="700" fill="#5c6b82" letter-spacing="1.5">TEAM RADIO</text>
+    <text x="72" y="189" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13.8" font-weight="700" fill="#00e5ff" letter-spacing="0.4" opacity="1">&gt; BOX BOX: EXCAVATING LEGACY C WITH EXHUME [TREE-SITTER]<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;0"/></text><text x="72" y="189" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13.8" font-weight="700" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; TELEMETRY: F1 PIT STOP PREDICTOR · 0.994 ROC-AUC (51,472 LAPS)<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0"/></text><text x="72" y="189" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13.8" font-weight="700" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; STARTING GRID: CHRONOS · MNEMOSYNE · PYTHIA<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0"/></text><text x="72" y="189" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13.8" font-weight="700" fill="#00e5ff" letter-spacing="0.4" opacity="0">&gt; OBJECTIVE: SUMMER 2028 SWE / RESEARCH · EUROPE<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="0;0;0;1"/></text>
 
-    <!-- Starting Lights Gantry -->
-    <g>
-      <rect x="900" y="42" width="248" height="10" rx="3" fill="#181f2b" stroke="#2f3a4d" stroke-width="1"/>
-      <text x="1024" y="122" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" font-weight="700"
-            fill="#8b98ac" letter-spacing="2.4">
-        LIGHTS OUT <tspan fill="#ff1e00">■</tspan>
-        <animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" repeatCount="indefinite"/>
-      </text>
-      <rect x="912" y="46" width="32" height="54" rx="7" fill="#090c11" stroke="#2c3545" stroke-width="1.5"/><circle cx="928" cy="61" r="7" fill="#1d222b"/><circle cx="928" cy="84" r="9.5" fill="#2a1618"><animate attributeName="fill" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="#2a1618;#ff1e00;#2a1618" keyTimes="0;0.1;0.78"/></circle><circle cx="928" cy="84" r="11" fill="#ff1e00" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="0;0.75;0" keyTimes="0;0.1;0.78"/></circle><rect x="956" y="46" width="32" height="54" rx="7" fill="#090c11" stroke="#2c3545" stroke-width="1.5"/><circle cx="972" cy="61" r="7" fill="#1d222b"/><circle cx="972" cy="84" r="9.5" fill="#2a1618"><animate attributeName="fill" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="#2a1618;#ff1e00;#2a1618" keyTimes="0;0.2;0.78"/></circle><circle cx="972" cy="84" r="11" fill="#ff1e00" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="0;0.75;0" keyTimes="0;0.2;0.78"/></circle><rect x="1000" y="46" width="32" height="54" rx="7" fill="#090c11" stroke="#2c3545" stroke-width="1.5"/><circle cx="1016" cy="61" r="7" fill="#1d222b"/><circle cx="1016" cy="84" r="9.5" fill="#2a1618"><animate attributeName="fill" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="#2a1618;#ff1e00;#2a1618" keyTimes="0;0.3;0.78"/></circle><circle cx="1016" cy="84" r="11" fill="#ff1e00" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="0;0.75;0" keyTimes="0;0.3;0.78"/></circle><rect x="1044" y="46" width="32" height="54" rx="7" fill="#090c11" stroke="#2c3545" stroke-width="1.5"/><circle cx="1060" cy="61" r="7" fill="#1d222b"/><circle cx="1060" cy="84" r="9.5" fill="#2a1618"><animate attributeName="fill" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="#2a1618;#ff1e00;#2a1618" keyTimes="0;0.4;0.78"/></circle><circle cx="1060" cy="84" r="11" fill="#ff1e00" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="0;0.75;0" keyTimes="0;0.4;0.78"/></circle><rect x="1088" y="46" width="32" height="54" rx="7" fill="#090c11" stroke="#2c3545" stroke-width="1.5"/><circle cx="1104" cy="61" r="7" fill="#1d222b"/><circle cx="1104" cy="84" r="9.5" fill="#2a1618"><animate attributeName="fill" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="#2a1618;#ff1e00;#2a1618" keyTimes="0;0.5;0.78"/></circle><circle cx="1104" cy="84" r="11" fill="#ff1e00" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" calcMode="discrete" values="0;0.75;0" keyTimes="0;0.5;0.78"/></circle>
+    <!-- 5 Red Starting Lights -->
+    <rect x="900" y="44" width="248" height="10" rx="3" fill="#161f2d" stroke="#2d394c"/>
+    <rect x="912" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/><circle cx="928" cy="63" r="7" fill="#18202e"/><circle cx="928" cy="87" r="9.5" fill="#2c1215"><animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;#e10600;#2c1215" keyTimes="0;0.1;0.78"/></circle><circle cx="928" cy="87" r="12" fill="#e10600" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;0.1;0.78"/></circle><rect x="956" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/><circle cx="972" cy="63" r="7" fill="#18202e"/><circle cx="972" cy="87" r="9.5" fill="#2c1215"><animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;#e10600;#2c1215" keyTimes="0;0.2;0.78"/></circle><circle cx="972" cy="87" r="12" fill="#e10600" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;0.2;0.78"/></circle><rect x="1000" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/><circle cx="1016" cy="63" r="7" fill="#18202e"/><circle cx="1016" cy="87" r="9.5" fill="#2c1215"><animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;#e10600;#2c1215" keyTimes="0;0.3;0.78"/></circle><circle cx="1016" cy="87" r="12" fill="#e10600" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;0.3;0.78"/></circle><rect x="1044" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/><circle cx="1060" cy="63" r="7" fill="#18202e"/><circle cx="1060" cy="87" r="9.5" fill="#2c1215"><animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;#e10600;#2c1215" keyTimes="0;0.4;0.78"/></circle><circle cx="1060" cy="87" r="12" fill="#e10600" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;0.4;0.78"/></circle><rect x="1088" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/><circle cx="1104" cy="63" r="7" fill="#18202e"/><circle cx="1104" cy="87" r="9.5" fill="#2c1215"><animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;#e10600;#2c1215" keyTimes="0;0.5;0.78"/></circle><circle cx="1104" cy="87" r="12" fill="#e10600" opacity="0" filter="url(#hdr-glow-red)"><animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;0.5;0.78"/></circle>
+    <text x="1024" y="126" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="800" fill="#8f9eb5" letter-spacing="2.4">
+      LIGHTS OUT <tspan fill="#e10600">■</tspan>
+    </text>
+
+    <!-- Side-Profile F1 Car Showcase Below Lights -->
+    <g transform="translate(920, 140)">
+      <rect x="-18" y="-4" width="248" height="62" rx="8" fill="#090d14" stroke="#222c3c"/>
+      <g transform="translate(14, 7)"><g transform="scale(1.32)"><path d="M 4 10 L 14 10 L 18 22 L 11 22 Z" fill="#e10600"/><rect x="2" y="8" width="14" height="3" rx="1" fill="#f1f5f9"/><path d="M 12 22 L 28 14 L 46 14 L 56 19 L 86 24 L 94 28 L 12 28 Z" fill="#e10600"/><path d="M 28 14 L 46 14 L 44 19 L 22 22 Z" fill="#0d1118" opacity="0.35"/><path d="M 47 18 Q 53 12 60 18" fill="none" stroke="#f1f5f9" stroke-width="1.8"/><circle cx="52" cy="17" r="2.6" fill="#ffd600"/><path d="M 88 26 L 100 26 L 102 30 L 86 30 Z" fill="#f1f5f9"/><circle cx="22" cy="27" r="9.5" fill="#0b0e14" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="22" cy="27" r="6" fill="none" stroke="#e10600" stroke-width="1.6"/><circle cx="22" cy="27" r="2.5" fill="#cbd5e1"/><circle cx="78" cy="27.5" r="8.5" fill="#0b0e14" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="78" cy="27.5" r="5.2" fill="none" stroke="#e10600" stroke-width="1.5"/><circle cx="78" cy="27.5" r="2.2" fill="#cbd5e1"/></g></g>
+      <text x="218" y="20" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="800" fill="#ffd600" letter-spacing="1">DRS</text>
+      <text x="218" y="34" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9" font-weight="700" fill="#00e676">ACTIVE</text>
+      <text x="218" y="48" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="8.5" fill="#5c6b82">#43</text>
     </g>
 
-    <!-- Quick Spec Strip Under Lights -->
-    <g transform="translate(902, 146)">
-      <rect width="78" height="48" rx="6" fill="#0b1018" stroke="#1f2937"/>
-      <text x="39" y="17" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">SECTOR</text>
-      <text x="39" y="38" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#a855f7">S3 PB</text>
+    <!-- Sector Tags -->
+    <text x="150" y="234" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="800" fill="#e10600" letter-spacing="1.5">S1 · CHRONOS (F1 DATA)</text>
+    <text x="515" y="234" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="800" fill="#00e5ff" letter-spacing="1.5">S2 · MNEMOSYNE (SYSTEMS)</text>
+    <text x="895" y="234" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="800" fill="#a855f7" letter-spacing="1.5">S3 · PYTHIA (AI / ML)</text>
 
-      <rect x="86" width="76" height="48" rx="6" fill="#0b1018" stroke="#1f2937"/>
-      <text x="124" y="17" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">MODE</text>
-      <text x="124" y="38" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#00e676">DRS</text>
-
-      <rect x="170" width="78" height="48" rx="6" fill="#0b1018" stroke="#1f2937"/>
-      <text x="209" y="17" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">TARGET</text>
-      <text x="209" y="38" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#ffb300">EU'28</text>
-    </g>
-
-    <!-- Sector Labels Along Circuit -->
-    <text x="170" y="219" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="700" fill="#ff1e00" opacity="0.85" letter-spacing="1.5">S1 · C / SYSTEMS</text>
-    <text x="530" y="219" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="700" fill="#00e5ff" opacity="0.85" letter-spacing="1.5">S2 · AI / TELEMETRY</text>
-    <text x="900" y="219" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="700" fill="#a855f7" opacity="0.85" letter-spacing="1.5">S3 · FULL STACK</text>
-
-    <!-- Asphalt Circuit Track -->
-    <path d="M 45 268 L 210 268 C 280 268 300 226 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222 C 890 224 915 272 1005 268 L 1155 268" fill="none" stroke="#18202c" stroke-width="26" stroke-linecap="round"/>
-    <path d="M 45 268 L 210 268 C 280 268 300 226 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222 C 890 224 915 272 1005 268 L 1155 268" fill="none" stroke="#283344" stroke-width="22" stroke-linecap="round"/>
-    <path d="M 45 268 L 210 268 C 280 268 300 226 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222 C 890 224 915 272 1005 268 L 1155 268" fill="none" stroke="#11161f" stroke-width="18" stroke-linecap="round"/>
-
-    <!-- Kerb Sector Accents -->
-    <path d="M 45 268 L 210 268 C 280 268 300 226 380 226" fill="none" stroke="#ff1e00" stroke-width="2.5" opacity="0.72" stroke-linecap="round"/>
-    <path d="M 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity="0.72" stroke-linecap="round"/>
-    <path d="M 790 222 C 890 224 915 272 1005 268 L 1155 268" fill="none" stroke="#a855f7" stroke-width="2.5" opacity="0.72" stroke-linecap="round"/>
-
-    <!-- Animated Center Racing Line -->
-    <path d="M 45 268 L 210 268 C 280 268 300 226 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222 C 890 224 915 272 1005 268 L 1155 268" fill="none" stroke="#dbe5f4" stroke-width="1.6" stroke-dasharray="10 14" opacity="0.45">
-      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="0.7s" repeatCount="indefinite"/>
+    <!-- Grand Prix Circuit -->
+    <path d="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288" fill="none" stroke="#18202c" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288" fill="none" stroke="#283447" stroke-width="25" stroke-linecap="round"/>
+    <path d="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288" fill="none" stroke="#10151d" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 45 288 L 210 288 C 280 288 300 242 380 242" fill="none" stroke="#e10600" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
+    <path d="M 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238" fill="none" stroke="#00e5ff" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
+    <path d="M 790 238 C 890 240 915 292 1005 288 L 1155 288" fill="none" stroke="#a855f7" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
+    <path d="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288" fill="none" stroke="#e8eff8" stroke-width="1.6" stroke-dasharray="10 14" opacity="0.48">
+      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="0.65s" repeatCount="indefinite"/>
     </path>
 
-    <!-- Checkered Start/Finish Strip -->
-    <g transform="translate(88, 256)" opacity="0.9">
-      <rect x="0" y="0" width="4" height="6" fill="#fff"/><rect x="4" y="0" width="4" height="6" fill="#111"/>
-      <rect x="0" y="6" width="4" height="6" fill="#111"/><rect x="4" y="6" width="4" height="6" fill="#fff"/>
-      <rect x="0" y="12" width="4" height="6" fill="#fff"/><rect x="4" y="12" width="4" height="6" fill="#111"/>
-      <rect x="0" y="18" width="4" height="6" fill="#111"/><rect x="4" y="18" width="4" height="6" fill="#fff"/>
+    <!-- Checkered Start/Finish Line -->
+    <g transform="translate(88, 276)">
+      <rect x="0" y="0" width="4" height="6" fill="#fff"/><rect x="4" y="0" width="4" height="6" fill="#090c10"/>
+      <rect x="0" y="6" width="4" height="6" fill="#090c10"/><rect x="4" y="6" width="4" height="6" fill="#fff"/>
+      <rect x="0" y="12" width="4" height="6" fill="#fff"/><rect x="4" y="12" width="4" height="6" fill="#090c10"/>
+      <rect x="0" y="18" width="4" height="6" fill="#090c10"/><rect x="4" y="18" width="4" height="6" fill="#fff"/>
     </g>
 
-    <!-- Detailed Top-Down F1 Car Riding the Racing Line -->
-    <g>
-      <!-- Slipstream Trail -->
-      <line x1="-54" y1="0" x2="-24" y2="0" stroke="#00e5ff" stroke-width="2" opacity="0.65"/>
-      <line x1="-46" y1="-6" x2="-22" y2="-6" stroke="#ff1e00" stroke-width="1.4" opacity="0.5"/>
-      <line x1="-46" y1="6" x2="-22" y2="6" stroke="#ff1e00" stroke-width="1.4" opacity="0.5"/>
-      <!-- Tyres (rear wider than front) -->
-      <rect x="-21" y="-13.5" width="11" height="6" rx="2" fill="#0c0e12" stroke="#9aa8bd" stroke-width="0.9"/>
-      <rect x="-21" y="7.5" width="11" height="6" rx="2" fill="#0c0e12" stroke="#9aa8bd" stroke-width="0.9"/>
-      <rect x="9" y="-12" width="9" height="5" rx="1.8" fill="#0c0e12" stroke="#9aa8bd" stroke-width="0.9"/>
-      <rect x="9" y="7" width="9" height="5" rx="1.8" fill="#0c0e12" stroke="#9aa8bd" stroke-width="0.9"/>
-      <!-- Rear Wing -->
-      <rect x="-26" y="-11" width="5" height="22" rx="1" fill="#161b24" stroke="#ff1e00" stroke-width="1.2"/>
-      <!-- Sculpted Chassis / Sidepods -->
-      <path d="M -22 -6.5 L -6 -8.5 L 6 -4.5 L 22 -2.2 L 22 2.2 L 6 4.5 L -6 8.5 L -22 6.5 Z" fill="#ff1e00"/>
-      <!-- Livery Accent Stripe -->
-      <path d="M -18 -2 L 18 -1 L 18 1 L -18 2 Z" fill="#ffffff" opacity="0.88"/>
-      <!-- Cockpit & Halo -->
-      <ellipse cx="-2" cy="0" rx="5.5" ry="3" fill="#0d1117"/>
-      <circle cx="-1" cy="0" r="2.2" fill="#ffd600"/>
-      <!-- Front Wing -->
-      <path d="M 19 -11 L 24 -9.5 L 24 9.5 L 19 11 L 21 0 Z" fill="#ff4b33" stroke="#fff" stroke-width="0.6"/>
-      <!-- Rain Light -->
-      <circle cx="-26.5" cy="0" r="2.2" fill="#ff3300" filter="url(#hdr-glow-red)">
-        <animate attributeName="opacity" values="1;0.2;1" dur="0.35s" repeatCount="indefinite"/>
-      </circle>
-      <animateMotion dur="4.4s" repeatCount="indefinite" rotate="auto" path="M 45 268 L 210 268 C 280 268 300 226 380 226 C 460 226 485 278 575 278 C 665 278 690 220 790 222 C 890 224 915 272 1005 268 L 1155 268"/>
-    </g>
+    <!-- 3-Car Battle on Track! -->
+    <g><line x1="-56" y1="0" x2="-24" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.65"/><line x1="-44" y1="-6.5" x2="-22" y2="-6.5" stroke="#e10600" stroke-width="1.3" opacity="0.48"/><line x1="-44" y1="6.5" x2="-22" y2="6.5" stroke="#e10600" stroke-width="1.3" opacity="0.48"/><rect x="-21" y="-13.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-21" y="7.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="-12" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="7" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-26" y="-11" width="5" height="22" rx="1" fill="#141923" stroke="#e10600" stroke-width="1.1"/><path d="M -22 -6.5 L -6 -8.5 L 6 -4.5 L 22 -2.2 L 22 2.2 L 6 4.5 L -6 8.5 L -22 6.5 Z" fill="#e10600"/><path d="M -18 -1.8 L 18 -0.8 L 18 0.8 L -18 1.8 Z" fill="#ffffff" opacity="0.9"/><ellipse cx="-2" cy="0" rx="5.5" ry="3" fill="#090c12"/><circle cx="-1" cy="0" r="2.2" fill="#ffd600"/><path d="M 19 -11 L 24 -9.2 L 24 9.2 L 19 11 L 21 0 Z" fill="#e10600" stroke="#fff" stroke-width="0.6"/><circle cx="-26.5" cy="0" r="2.2" fill="#ff3b2f" filter="url(#hdr-glow-red)"><animate attributeName="opacity" values="1;0.15;1" dur="0.34s" repeatCount="indefinite"/></circle><animateMotion dur="4.3s" begin="0s" repeatCount="indefinite" rotate="auto" path="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288"/></g>
+    <g><line x1="-56" y1="0" x2="-24" y2="0" stroke="#ffd600" stroke-width="2" opacity="0.65"/><line x1="-44" y1="-6.5" x2="-22" y2="-6.5" stroke="#3671c6" stroke-width="1.3" opacity="0.48"/><line x1="-44" y1="6.5" x2="-22" y2="6.5" stroke="#3671c6" stroke-width="1.3" opacity="0.48"/><rect x="-21" y="-13.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-21" y="7.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="-12" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="7" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-26" y="-11" width="5" height="22" rx="1" fill="#141923" stroke="#3671c6" stroke-width="1.1"/><path d="M -22 -6.5 L -6 -8.5 L 6 -4.5 L 22 -2.2 L 22 2.2 L 6 4.5 L -6 8.5 L -22 6.5 Z" fill="#3671c6"/><path d="M -18 -1.8 L 18 -0.8 L 18 0.8 L -18 1.8 Z" fill="#ffd600" opacity="0.9"/><ellipse cx="-2" cy="0" rx="5.5" ry="3" fill="#090c12"/><circle cx="-1" cy="0" r="2.2" fill="#ffffff"/><path d="M 19 -11 L 24 -9.2 L 24 9.2 L 19 11 L 21 0 Z" fill="#3671c6" stroke="#fff" stroke-width="0.6"/><circle cx="-26.5" cy="0" r="2.2" fill="#ff3b2f" filter="url(#hdr-glow-cyan)"><animate attributeName="opacity" values="1;0.15;1" dur="0.34s" repeatCount="indefinite"/></circle><animateMotion dur="4.3s" begin="-1.1s" repeatCount="indefinite" rotate="auto" path="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288"/></g>
+    <g><line x1="-56" y1="0" x2="-24" y2="0" stroke="#111" stroke-width="2" opacity="0.65"/><line x1="-44" y1="-6.5" x2="-22" y2="-6.5" stroke="#ff8000" stroke-width="1.3" opacity="0.48"/><line x1="-44" y1="6.5" x2="-22" y2="6.5" stroke="#ff8000" stroke-width="1.3" opacity="0.48"/><rect x="-21" y="-13.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-21" y="7.5" width="11" height="6" rx="2" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="-12" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="9" y="7" width="9" height="5" rx="1.8" fill="#090c10" stroke="#aebed1" stroke-width="0.9"/><rect x="-26" y="-11" width="5" height="22" rx="1" fill="#141923" stroke="#ff8000" stroke-width="1.1"/><path d="M -22 -6.5 L -6 -8.5 L 6 -4.5 L 22 -2.2 L 22 2.2 L 6 4.5 L -6 8.5 L -22 6.5 Z" fill="#ff8000"/><path d="M -18 -1.8 L 18 -0.8 L 18 0.8 L -18 1.8 Z" fill="#111" opacity="0.9"/><ellipse cx="-2" cy="0" rx="5.5" ry="3" fill="#090c12"/><circle cx="-1" cy="0" r="2.2" fill="#00e5ff"/><path d="M 19 -11 L 24 -9.2 L 24 9.2 L 19 11 L 21 0 Z" fill="#ff8000" stroke="#fff" stroke-width="0.6"/><circle cx="-26.5" cy="0" r="2.2" fill="#ff3b2f" filter="url(#hdr-glow-cyan)"><animate attributeName="opacity" values="1;0.15;1" dur="0.34s" repeatCount="indefinite"/></circle><animateMotion dur="4.3s" begin="-2.4s" repeatCount="indefinite" rotate="auto" path="M 45 288 L 210 288 C 280 288 300 242 380 242 C 460 242 485 296 575 296 C 665 296 690 236 790 238 C 890 240 915 292 1005 288 L 1155 288"/></g>
 
-    <!-- Bottom Neon Edge Line -->
-    <rect x="0" y="316" width="1200" height="4" fill="url(#hdr-redline)"/>
+    <!-- FIA Red/White Rumble Kerb Bottom Edge -->
+    <rect x="0" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="24" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="48" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="72" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="96" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="120" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="144" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="168" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="192" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="216" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="240" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="264" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="288" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="312" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="336" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="360" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="384" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="408" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="432" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="456" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="480" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="504" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="528" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="552" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="576" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="600" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="624" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="648" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="672" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="696" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="720" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="744" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="768" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="792" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="816" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="840" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="864" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="888" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="912" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="936" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="960" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="984" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="1008" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="1032" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="1056" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="1080" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="1104" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="1128" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/><rect x="1152" y="341" width="24" height="7" fill="#e10600" opacity="0.82"/><rect x="1176" y="341" width="24" height="7" fill="#f1f5f9" opacity="0.82"/>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.5" fill="none" stroke="#303d52" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="346.5" rx="17.5" fill="none" stroke="#34435c" stroke-width="1.5"/>
 </svg>
