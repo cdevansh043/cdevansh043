@@ -61,12 +61,15 @@ An F1 pit wall. Lights go out after Exhume ships.
 ## 📻 Live Timing
 
 <!--F1:start-->
-_Waiting for the first run…_
+🏁 Off season. Waiting for the new calendar.
 <!--F1:end-->
 
 **Latest pushes**
 <!--REPOS:start-->
-_Waiting for the first run…_
+- [exhume](https://github.com/cdevansh043/exhume) · 2026-12-23
+- [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) · 2026-05-01
+- [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) · 2026-04-30
+- [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) · 2026-04-29
 <!--REPOS:end-->
 
 ## 🛠️ Toolbox
