@@ -1,49 +1,85 @@
-"""Refreshes the auto-updating blocks in README.md. Standard library only."""
-import json, os, re, urllib.request
-from datetime import datetime, timezone
+"""Orchestrates live telemetry fetch, animated SVG generation, and README sync.
 
-USER = "cdevansh043"
+Standard library only — zero external dependencies required in CI.
+"""
+from __future__ import annotations
 
-def get(url, token=None):
-    headers = {"User-Agent": USER}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
-        return json.load(r)
+import re
+import sys
+from pathlib import Path
 
-def repos():
-    data = get(f"https://api.github.com/users/{USER}/repos?sort=pushed&per_page=20",
-               os.getenv("GITHUB_TOKEN"))
-    mine = [r for r in data if not r["fork"] and r["name"] != USER][:4]
-    return "\n".join(f"- [{r['name']}]({r['html_url']}) · {r['pushed_at'][:10]}" for r in mine)
+# Ensure sibling imports work when invoked as `python3 scripts/update_readme.py`
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-def f1():
-    now = datetime.now(timezone.utc)
-    # This season first; after the finale, look at next year's calendar.
-    for year in (now.year, now.year + 1):
-        races = get(f"https://api.jolpi.ca/ergast/f1/{year}.json")["MRData"]["RaceTable"]["Races"]
-        for race in races:
-            start = datetime.fromisoformat(f"{race['date']}T{race.get('time', '00:00:00Z')}".replace("Z", "+00:00"))
-            if start > now:
-                days = (start.date() - now.date()).days
-                when = "**race day!**" if days == 0 else f"in **{days} day{'s' if days != 1 else ''}**"
-                return f"🚥 Next Grand Prix: **{race['raceName']}** {when} ({race['date']})"
-    return "🏁 Off season. Waiting for the new calendar."
+from fetch_data import USER, collect_telemetry  # noqa: E402
+from generate_svgs import generate_all  # noqa: E402
 
-def replace(text, tag, body):
+README_PATH = Path("README.md")
+
+
+def replace_block(text: str, tag: str, body: str) -> str:
     pattern = rf"(<!--{tag}:start-->).*?(<!--{tag}:end-->)"
+    if not re.search(pattern, text, flags=re.S):
+        return text
     return re.sub(pattern, lambda m: f"{m[1]}\n{body}\n{m[2]}", text, flags=re.S)
 
-def main():
-    with open("README.md", encoding="utf-8") as f:
-        text = f.read()
-    for tag, build in (("REPOS", repos), ("F1", f1)):
-        try:
-            text = replace(text, tag, build())
-        except Exception as e:  # keep the old block if an API is down
-            print(f"{tag} skipped: {e}")
-    with open("README.md", "w", encoding="utf-8") as f:
-        f.write(text)
+
+def format_f1_summary(data: dict) -> str:
+    f1 = data.get("f1", {})
+    next_race = f1.get("next_race")
+    last_race = f1.get("last_race")
+    season = f1.get("season", "")
+
+    if next_race:
+        days = int(next_race.get("days_until", 0))
+        when = "**RACE DAY!**" if days == 0 else f"in **{days} day{'s' if days != 1 else ''}**"
+        return (
+            f"🚥 **Next Grand Prix:** **{next_race['name']}** ({next_race.get('circuit', '')}) "
+            f"{when} · `{next_race['date']}`"
+        )
+    if last_race and last_race.get("podium"):
+        p1 = last_race["podium"][0]
+        return (
+            f"🏁 **{season} Season Finale:** **{last_race['name']}** (`{last_race['date']}`) · "
+            f"Winner: **{p1['code']} ({p1['team']})** — Waiting for next calendar."
+        )
+    return "🏁 Off season. Waiting for the new FIA calendar."
+
+
+def format_repos_table(data: dict) -> str:
+    repos = [r for r in data.get("repos", []) if r.get("name", "").lower() != USER.lower()][:5]
+    if not repos:
+        return "_No public repositories found._"
+    lines = [
+        "| Pos | Repository | Primary Stack | Last Pushed |",
+        "| :---: | :--- | :---: | :---: |",
+    ]
+    for i, r in enumerate(repos, start=1):
+        lang = r.get("language") or "Code"
+        pushed = (r.get("pushed_at") or "")[:10]
+        lines.append(f"| **P{i}** | [{r['name']}]({r['html_url']}) | `{lang}` | `{pushed}` |")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    data = collect_telemetry()
+    generated = generate_all(data)
+    print(f"Generated {len(generated)} SVGs")
+
+    if README_PATH.exists():
+        text = README_PATH.read_text(encoding="utf-8")
+        text = replace_block(text, "F1", format_f1_summary(data))
+        text = replace_block(text, "REPOS", format_repos_table(data))
+        text = replace_block(
+            text,
+            "UPDATED",
+            f"<sub>Telemetry last synced: **{data.get('updated_at', 'N/A')}**</sub>",
+        )
+        README_PATH.write_text(text, encoding="utf-8")
+        print(f"Updated {README_PATH}")
+
 
 if __name__ == "__main__":
     main()

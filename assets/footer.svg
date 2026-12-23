@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="Checkered Flag Footer">
+  
+  <defs>
+    <pattern id="ftr-carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#080b10"/>
+      <rect width="4" height="4" fill="#0d121a"/>
+      <rect x="4" y="4" width="4" height="4" fill="#0d121a"/>
+      <rect x="4" width="4" height="4" fill="#0a0e15"/>
+      <rect y="4" width="4" height="4" fill="#0a0e15"/>
+    </pattern>
+    <linearGradient id="ftr-redline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#ff1e00"/>
+      <stop offset="55%" stop-color="#ff4b33"/>
+      <stop offset="85%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ftr-topglow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#0d121a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.12"/>
+    </linearGradient>
+    <filter id="ftr-glow-red" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ftr-glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ftr-glow-purple" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <defs>
+    <clipPath id="ftr-clip"><rect width="1200" height="104" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#ftr-clip)">
+    <rect width="1200" height="104" fill="url(#ftr-carbon)"/>
+    <rect width="1200" height="30" fill="#10151e"/>
+    <rect x="0" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="30" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="60" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="90" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="120" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="150" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="180" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="210" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="240" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="270" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="300" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="330" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="360" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="390" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="420" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="450" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="480" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="510" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="540" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="570" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="600" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="630" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="660" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="690" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="720" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="750" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="780" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="810" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="840" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="870" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="900" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="930" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="960" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="990" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1020" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1050" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1080" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1110" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1140" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1170" y="0" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="15" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="45" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="75" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="105" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="135" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="165" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="195" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="225" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="255" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="285" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="315" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="345" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="375" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="405" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="435" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="465" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="495" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="525" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="555" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="585" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="615" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="645" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="675" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="705" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="735" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="765" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="795" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="825" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="855" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="885" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="915" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="945" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="975" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1005" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1035" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1065" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1095" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1125" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1155" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/><rect x="1185" y="15" width="15" height="15" fill="#e6edf6" opacity="0.88"/>
+    <rect y="30" width="1200" height="3" fill="url(#ftr-redline)"/>
+
+    <text x="600" y="61" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#f3f6fb" letter-spacing="1.4">
+      ENGINEERED BY <tspan fill="#ff1e00">DEVANSH CHAUHAN</tspan> (#43)  ·  PIT WALL AUTO-SYNCED VIA GITHUB ACTIONS
+    </text>
+    <text x="600" y="84" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" fill="#8b98ac" letter-spacing="1.2">
+      &quot;BOX BOX — SHIPPING FAST, BREAKING NOTHING.&quot;  ·  LAST TELEMETRY SYNC: 2026-12-23 14:44 UTC
+    </text>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="102.5" rx="11.5" fill="none" stroke="#303d52" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-label="Live GitHub Pit Wall Telemetry">
+  
+  <defs>
+    <pattern id="tel-carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#080b10"/>
+      <rect width="4" height="4" fill="#0d121a"/>
+      <rect x="4" y="4" width="4" height="4" fill="#0d121a"/>
+      <rect x="4" width="4" height="4" fill="#0a0e15"/>
+      <rect y="4" width="4" height="4" fill="#0a0e15"/>
+    </pattern>
+    <linearGradient id="tel-redline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#ff1e00"/>
+      <stop offset="55%" stop-color="#ff4b33"/>
+      <stop offset="85%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tel-topglow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1e00" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#0d121a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.12"/>
+    </linearGradient>
+    <filter id="tel-glow-red" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tel-glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tel-glow-purple" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <defs>
+    <clipPath id="tel-barclip"><rect x="34" y="88" width="338" height="16" rx="8"/></clipPath>
+    <linearGradient id="tel-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="tel-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1e00"/>
+      <stop offset="55%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="326" rx="14" fill="url(#tel-carbon)" stroke="#303d52" stroke-width="1.2"/>
+  <rect width="1200" height="326" rx="14" fill="url(#tel-topglow)"/>
+
+  <!-- PANEL 1: POWER UNIT (LANGUAGES) -->
+  <rect x="18" y="18" width="374" height="290" rx="12" fill="#0d121a" stroke="#1f2937" stroke-width="1"/>
+  <rect x="18" y="18" width="374" height="4" rx="2" fill="#ff1e00"/>
+  <text x="34" y="48" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" font-weight="800" fill="#ff1e00" letter-spacing="1.8">POWER UNIT MIX</text>
+  <text x="372" y="48" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" fill="#5a6679">365 KB TRACKED</text>
+  <text x="34" y="72" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="17" font-weight="800" fill="#f3f6fb">Codebase Displacement</text>
+  <g clip-path="url(#tel-barclip)">
+    <rect x="34" y="88" width="338" height="16" fill="#182130"/>
+    <rect x="34.0" y="88" width="278.9" height="16" fill="#8fa3bf"/><rect x="312.9" y="88" width="22.4" height="16" fill="#00e5ff"/><rect x="335.3" y="88" width="22.1" height="16" fill="#ff2d75"/><rect x="357.4" y="88" width="13.2" height="16" fill="#ffd600"/><rect x="370.6" y="88" width="1.4" height="16" fill="#a855f7"/><rect x="372.0" y="88" width="0.0" height="16" fill="#64748b"/>
+  </g>
+  <circle cx="42" cy="128" r="5" fill="#8fa3bf"/><text x="56" y="132" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">C</text><rect x="150" y="122.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="122.5" width="89.1" height="9" rx="4" fill="#8fa3bf"><animate attributeName="width" from="0" to="89.1" dur="1.1s" fill="freeze"/></rect><text x="372" y="132" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac">82.5% · 301K</text><circle cx="42" cy="156" r="5" fill="#00e5ff"/><text x="56" y="160" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">Python</text><rect x="150" y="150.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="150.5" width="7.1" height="9" rx="4" fill="#00e5ff"><animate attributeName="width" from="0" to="7.1" dur="1.1s" fill="freeze"/></rect><text x="372" y="160" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac"> 6.6% ·  24K</text><circle cx="42" cy="184" r="5" fill="#ff2d75"/><text x="56" y="188" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">C++</text><rect x="150" y="178.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="178.5" width="7.1" height="9" rx="4" fill="#ff2d75"><animate attributeName="width" from="0" to="7.1" dur="1.1s" fill="freeze"/></rect><text x="372" y="188" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac"> 6.5% ·  24K</text><circle cx="42" cy="212" r="5" fill="#ffd600"/><text x="56" y="216" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">JavaScript</text><rect x="150" y="206.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="206.5" width="4.2" height="9" rx="4" fill="#ffd600"><animate attributeName="width" from="0" to="4.2" dur="1.1s" fill="freeze"/></rect><text x="372" y="216" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac"> 3.9% ·  14K</text><circle cx="42" cy="240" r="5" fill="#a855f7"/><text x="56" y="244" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">CSS</text><rect x="150" y="234.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="234.5" width="4.0" height="9" rx="4" fill="#a855f7"><animate attributeName="width" from="0" to="4.0" dur="1.1s" fill="freeze"/></rect><text x="372" y="244" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac"> 0.2% ·   1K</text><circle cx="42" cy="268" r="5" fill="#64748b"/><text x="56" y="272" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#f3f6fb">Other</text><rect x="150" y="262.5" width="108" height="9" rx="4" fill="#182130"/><rect x="150" y="262.5" width="4.0" height="9" rx="4" fill="#64748b"><animate attributeName="width" from="0" to="4.0" dur="1.1s" fill="freeze"/></rect><text x="372" y="272" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" fill="#8b98ac"> 0.2% ·   1K</text>
+
+  <!-- PANEL 2: RACE PACE (CONTRIBUTION TELEMETRY) -->
+  <rect x="408" y="18" width="516" height="290" rx="12" fill="#0d121a" stroke="#1f2937" stroke-width="1"/>
+  <rect x="408" y="18" width="516" height="4" rx="2" fill="#00e5ff"/>
+  <text x="428" y="48" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" font-weight="800" fill="#00e5ff" letter-spacing="1.8">RACE PACE TELEMETRY</text>
+  <text x="904" y="48" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" fill="#00e676">● 52-WEEK LIVE</text>
+
+  <!-- 4 Stat Tiles -->
+  <g transform="translate(428, 66)">
+    <rect width="110" height="58" rx="7" fill="#131a26" stroke="#1f2937"/>
+    <text x="12" y="20" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">LAPS (1Y)</text>
+    <text x="12" y="46" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="22" font-weight="800" fill="#f3f6fb">166</text>
+
+    <rect x="120" width="110" height="58" rx="7" fill="#131a26" stroke="#1f2937"/>
+    <text x="132" y="20" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">ACTIVE DAYS</text>
+    <text x="132" y="46" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="22" font-weight="800" fill="#00e5ff">49</text>
+
+    <rect x="240" width="110" height="58" rx="7" fill="#131a26" stroke="#1f2937"/>
+    <text x="252" y="20" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">BEST STINT</text>
+    <text x="252" y="46" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="22" font-weight="800" fill="#a855f7">15d</text>
+
+    <rect x="360" width="112" height="58" rx="7" fill="#131a26" stroke="#1f2937"/>
+    <text x="372" y="20" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679" letter-spacing="1">PEAK / DAY</text>
+    <text x="372" y="46" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="22" font-weight="800" fill="#00e676">28</text>
+  </g>
+
+  <text x="432" y="148" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" fill="#8b98ac" letter-spacing="1">
+    WEEKLY THROTTLE TRACE (COMMITS / WEEK)
+  </text>
+  <text x="900" y="148" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" fill="#a855f7">
+    CUR STREAK: 3d
+  </text>
+
+  <line x1="432" y1="166.0" x2="900" y2="166.0" stroke="#1c2635" stroke-width="1" stroke-dasharray="3 5"/><line x1="432" y1="200.7" x2="900" y2="200.7" stroke="#1c2635" stroke-width="1" stroke-dasharray="3 5"/><line x1="432" y1="235.3" x2="900" y2="235.3" stroke="#1c2635" stroke-width="1" stroke-dasharray="3 5"/><line x1="432" y1="270.0" x2="900" y2="270.0" stroke="#1c2635" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M 432.0 270.0 L 441.2 270.0 L 450.4 270.0 L 459.5 270.0 L 468.7 266.0 L 477.9 242.3 L 487.1 252.2 L 496.2 250.2 L 505.4 254.2 L 514.6 260.1 L 523.8 264.1 L 532.9 240.3 L 542.1 244.3 L 551.3 268.0 L 560.5 250.2 L 569.6 270.0 L 578.8 260.1 L 588.0 188.9 L 597.2 270.0 L 606.4 270.0 L 615.5 270.0 L 624.7 270.0 L 633.9 270.0 L 643.1 270.0 L 652.2 270.0 L 661.4 270.0 L 670.6 270.0 L 679.8 270.0 L 688.9 270.0 L 698.1 270.0 L 707.3 270.0 L 716.5 270.0 L 725.6 270.0 L 734.8 270.0 L 744.0 270.0 L 753.2 270.0 L 762.4 270.0 L 771.5 270.0 L 780.7 270.0 L 789.9 270.0 L 799.1 270.0 L 808.2 270.0 L 817.4 270.0 L 826.6 270.0 L 835.8 270.0 L 844.9 270.0 L 854.1 264.1 L 863.3 270.0 L 872.5 270.0 L 881.6 270.0 L 890.8 270.0 L 900.0 216.6 L 900.0 270.0 L 432.0 270.0 Z" fill="url(#tel-area)"/>
+  <path d="M 432.0 270.0 L 441.2 270.0 L 450.4 270.0 L 459.5 270.0 L 468.7 266.0 L 477.9 242.3 L 487.1 252.2 L 496.2 250.2 L 505.4 254.2 L 514.6 260.1 L 523.8 264.1 L 532.9 240.3 L 542.1 244.3 L 551.3 268.0 L 560.5 250.2 L 569.6 270.0 L 578.8 260.1 L 588.0 188.9 L 597.2 270.0 L 606.4 270.0 L 615.5 270.0 L 624.7 270.0 L 633.9 270.0 L 643.1 270.0 L 652.2 270.0 L 661.4 270.0 L 670.6 270.0 L 679.8 270.0 L 688.9 270.0 L 698.1 270.0 L 707.3 270.0 L 716.5 270.0 L 725.6 270.0 L 734.8 270.0 L 744.0 270.0 L 753.2 270.0 L 762.4 270.0 L 771.5 270.0 L 780.7 270.0 L 789.9 270.0 L 799.1 270.0 L 808.2 270.0 L 817.4 270.0 L 826.6 270.0 L 835.8 270.0 L 844.9 270.0 L 854.1 264.1 L 863.3 270.0 L 872.5 270.0 L 881.6 270.0 L 890.8 270.0 L 900.0 216.6" fill="none" stroke="url(#tel-stroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Peak Marker -->
+  <circle cx="588.0" cy="188.9" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.5" filter="url(#tel-glow-purple)"/>
+  <rect x="560.0" y="160.9" width="56" height="17" rx="4" fill="#131022" stroke="#a855f7" stroke-width="1"/>
+  <text x="588.0" y="172.9" text-anchor="middle"
+        font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" font-weight="800" fill="#a855f7">PB 41</text>
+
+  <!-- Animated Scanline Cursor -->
+  <line x1="432" y1="166" x2="432" y2="270" stroke="#00e5ff" stroke-width="1.5" opacity="0.55">
+    <animate attributeName="x1" values="432;900;432" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="432;900;432" dur="9s" repeatCount="indefinite"/>
+  </line>
+
+  <text x="432" y="290" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">52W AGO</text>
+  <text x="666" y="290" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">MID-SEASON</text>
+  <text x="900" y="290" text-anchor="end" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">NOW</text>
+
+  <!-- PANEL 3: STEERING HUD GAUGES -->
+  <rect x="940" y="18" width="242" height="290" rx="12" fill="#0d121a" stroke="#1f2937" stroke-width="1"/>
+  <rect x="940" y="18" width="242" height="4" rx="2" fill="#a855f7"/>
+  <text x="958" y="48" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11.5" font-weight="800" fill="#a855f7" letter-spacing="1.8">ERS / HUD CLUSTER</text>
+
+  <circle cx="1006" cy="114" r="34" fill="none" stroke="#182230" stroke-width="8"/><circle cx="1006" cy="114" r="34" fill="none" stroke="#ff1e00" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="85.5" transform="rotate(-90 1006 114)"><animate attributeName="stroke-dashoffset" from="213.6" to="85.5" dur="1.3s" fill="freeze"/></circle><text x="1006" y="120" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#f3f6fb">9</text><text x="1006" y="166" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8b98ac" letter-spacing="1.2">REPOS</text><text x="1006" y="180" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">PUBLIC</text>
+  <circle cx="1116" cy="114" r="34" fill="none" stroke="#182230" stroke-width="8"/><circle cx="1116" cy="114" r="34" fill="none" stroke="#00e5ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="126.4" transform="rotate(-90 1116 114)"><animate attributeName="stroke-dashoffset" from="213.6" to="126.4" dur="1.3s" fill="freeze"/></circle><text x="1116" y="120" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#f3f6fb">49</text><text x="1116" y="166" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8b98ac" letter-spacing="1.2">ACTIVE</text><text x="1116" y="180" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">DAYS / 1Y</text>
+  <circle cx="1006" cy="224" r="34" fill="none" stroke="#182230" stroke-width="8"/><circle cx="1006" cy="224" r="34" fill="none" stroke="#00e676" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="142.7" transform="rotate(-90 1006 224)"><animate attributeName="stroke-dashoffset" from="213.6" to="142.7" dur="1.3s" fill="freeze"/></circle><text x="1006" y="230" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#f3f6fb">166</text><text x="1006" y="276" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8b98ac" letter-spacing="1.2">OUTPUT</text><text x="1006" y="290" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">CONTRIBS</text>
+  <circle cx="1116" cy="224" r="34" fill="none" stroke="#182230" stroke-width="8"/><circle cx="1116" cy="224" r="34" fill="none" stroke="#ffb300" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="175.2" transform="rotate(-90 1116 224)"><animate attributeName="stroke-dashoffset" from="213.6" to="175.2" dur="1.3s" fill="freeze"/></circle><text x="1116" y="230" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#f3f6fb">2/0</text><text x="1116" y="276" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10.5" font-weight="700" fill="#8b98ac" letter-spacing="1.2">GRID</text><text x="1116" y="290" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="9.5" fill="#5a6679">FOL / ★</text>
+</svg>
