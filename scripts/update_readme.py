@@ -34,18 +34,18 @@ def format_f1_summary(data: dict) -> str:
 
     if next_race:
         days = int(next_race.get("days_until", 0))
-        when = "**RACE DAY!**" if days == 0 else f"in **{days} day{'s' if days != 1 else ''}**"
+        when = "**race day**" if days == 0 else f"in **{days} day{'s' if days != 1 else ''}**"
         return (
-            f"🚥 **Next Grand Prix:** **{next_race['name']}** ({next_race.get('circuit', '')}) "
+            f"**Next Grand Prix:** {next_race['name']} ({next_race.get('circuit', '')}) "
             f"{when} · `{next_race['date']}`"
         )
     if last_race and last_race.get("podium"):
         p1 = last_race["podium"][0]
         return (
-            f"🏁 **{season} Season Finale:** **{last_race['name']}** (`{last_race['date']}`) · "
-            f"Winner: **{p1['code']} ({p1['team']})** — Waiting for next calendar."
+            f"**{season} Season Finale:** {last_race['name']} (`{last_race['date']}`) · "
+            f"Winner: **{p1['code']}** ({p1['team']})"
         )
-    return "🏁 Off season. Waiting for the new FIA calendar."
+    return "Off season — awaiting the next FIA calendar."
 
 
 def format_repos_table(data: dict) -> str:

@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Devansh Chauhan (#43) — Scuderia DEV animated F1 Pit Wall header"/>
+<img src="./assets/header.svg" width="100%" alt="Devansh Chauhan (#43) — Grand Prix Racecar Pit Wall"/>
 
 <br/>
 
 <a href="https://www.linkedin.com/in/itsdevansh/"><img src="https://img.shields.io/badge/LINKEDIN-ITSDEVANSH-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="https://neural-cast-topaz.vercel.app"><img src="https://img.shields.io/badge/LIVE_DEMO-NEURAL--CAST-FF1E00?style=for-the-badge&logo=vercel&logoColor=white" alt="Neural-Cast Live Demo"/></a>
+<a href="https://neural-cast-topaz.vercel.app"><img src="https://img.shields.io/badge/LIVE_DEMO-NEURAL--CAST-E10600?style=for-the-badge&logo=vercel&logoColor=white" alt="Neural-Cast Demo"/></a>
 <a href="https://github.com/cdevansh043/f1-pit-stop-predictor"><img src="https://img.shields.io/badge/ML_MODEL-0.994_ROC--AUC-A855F7?style=for-the-badge&logo=python&logoColor=white" alt="F1 Pit Stop Predictor"/></a>
-<a href="https://github.com/cdevansh043/exhume"><img src="https://img.shields.io/badge/ACTIVE_BUILD-EXHUME-00E676?style=for-the-badge&logo=gnubash&logoColor=080b10" alt="Exhume"/></a>
+<a href="https://github.com/cdevansh043/exhume"><img src="https://img.shields.io/badge/ACTIVE-EXHUME-00E676?style=for-the-badge&logo=gnubash&logoColor=07090e" alt="Exhume"/></a>
 
 <br/>
 
 <p>
-  <code>CAR #43</code> &nbsp;·&nbsp; <strong>Second-year CSE (AI/ML) student from India</strong> &nbsp;·&nbsp; Building systems, compilers &amp; ML telemetry &nbsp;·&nbsp; Targeting a <strong>Summer 2028 SWE Internship in Europe</strong>
+  <code>CAR #43</code> &nbsp;·&nbsp; <strong>Second-year CSE (AI/ML) student from India</strong> &nbsp;·&nbsp; Building systems, compilers &amp; ML telemetry &nbsp;·&nbsp; Targeting <strong>Summer 2028 SWE / Research in Europe</strong>
 </p>
 
 </div>
@@ -25,72 +25,60 @@
 <tr>
 <td width="50%" valign="top">
 
-### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![Active](https://img.shields.io/badge/STINT-IN_PROGRESS-00E676?style=flat-square&labelColor=0d121a)
+### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![Active](https://img.shields.io/badge/STATUS-IN_PROGRESS-00E676?style=flat-square&labelColor=0e131b)
 
-Legacy **C** codebase archaeology engine. Extracts **AST call graphs** today via `tree-sitter`, with git-history forensics and AI explanations on the roadmap.
+Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
 
 `Python` `tree-sitter` `C` `Static Analysis`
 
-<sub>`[S1 · BUILD]` · Active development with unit test fixtures</sub>
-
 </td>
 <td width="50%" valign="top">
 
-### 📡 [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![Live](https://img.shields.io/badge/DEMO-LIVE-FF1E00?style=flat-square&labelColor=0d121a)
+### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![AUC](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0e131b)
 
-Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 3D facial landmarks** instead of pixels — cutting bandwidth **98%** (`~1,500 → <20 Kbps`).
-
-`React` `Three.js` `FastAPI` `MediaPipe` `WebSockets`
-
-<sub>`[S2 · P1]` · <a href="https://neural-cast-topaz.vercel.app">Launch live demo →</a></sub>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![AUC](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0d121a)
-
-Supervised **XGBoost** classifier predicting optimal pit windows across **51,472 laps** from **46 Grand Prix** weekends (2023–24 telemetry). Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`).
+Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 laps** and **46 Grand Prix** weekends (2023–24 telemetry). Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`).
 
 `Python` `XGBoost` `Telemetry` `Scikit-Learn`
 
-<sub>`[S2 · FASTEST LAP]` · Zero false positives on 2023 Bahrain GP VER</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![DSA](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
+
+Terminal-based urban traffic &amp; emergency dispatch engine combining **Queue**, **Priority Queue**, and **Stack** (event log &amp; undo) in real time.
+
+`C++` `Queues` `Priority Queue` `Stack`
 
 </td>
 <td width="50%" valign="top">
 
-### ⚙️ [Advanced Mini Compiler](https://github.com/cdevansh043/advanced-mini-complier) &nbsp; ![Systems](https://img.shields.io/badge/LANG-PURE_C-8FA3BF?style=flat-square&labelColor=0d121a)
+### 📡 [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![Live](https://img.shields.io/badge/DEMO-LIVE-E10600?style=flat-square&labelColor=0e131b)
 
-Feature-rich custom language interpreter &amp; compiler in **C** (`45 KB+`): ints/floats/strings, arrays, compound &amp; logical ops, loops, interactive **REPL**, and **symbol table inspection**.
+Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 3D facial landmarks** over WebSockets (`~1,500 → <20 Kbps`, **98% reduction**).
 
-`C` `Compilers` `AST` `REPL`
-
-<sub>`[S1 · SYSTEMS]` · Built from scratch</sub>
+`React` `Three.js` `FastAPI` `MediaPipe` · <a href="https://neural-cast-topaz.vercel.app">Live demo →</a>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![DSA](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0d121a)
+### ⚙️ [Advanced Mini Compiler](https://github.com/cdevansh043/advanced-mini-complier) &nbsp; ![C](https://img.shields.io/badge/LANG-PURE_C-9FB4CC?style=flat-square&labelColor=0e131b)
 
-Terminal-based urban traffic &amp; emergency dispatch engine demonstrating **Queue**, **Priority Queue**, and **Stack** (event log &amp; undo) coordinating in real time.
+Custom language interpreter &amp; compiler in **C** (`45 KB+`): ints/floats/strings, arrays, logical &amp; compound operators, loops, interactive **REPL**, and **symbol table views**.
 
-`C++` `Queues` `Priority Queue` `Stack`
-
-<sub>`[S1 · FOUNDATION]` · College DSA capstone</sub>
+`C` `Compilers` `AST` `REPL`
 
 </td>
 <td width="50%" valign="top">
 
-### 🕰️ Chronos &nbsp; ![Up Next](https://img.shields.io/badge/BOX_BOX-UP_NEXT-FFB300?style=flat-square&labelColor=0d121a)
+### 🧮 [DSA &amp; Daily Coding](https://github.com/cdevansh043/DCP) &nbsp; ![Active](https://img.shields.io/badge/GRIND-C++-00E5FF?style=flat-square&labelColor=0e131b)
 
-An **F1 Pit Wall** race strategy &amp; live telemetry suite. Lights go out right after **Exhume** crosses the line.
+Consistent problem-solving logs in modern **C++** and **C** across [DCP](https://github.com/cdevansh043/DCP), [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA), and [100DaysOfCode](https://github.com/cdevansh043/100DaysOfCode).
 
-`Architecture` `Live Timing` `Systems`
-
-<sub>`[S3 · ON GRID]` · Also grinding [DCP](https://github.com/cdevansh043/DCP) &amp; [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA)</sub>
+`C++` `C` `CMake` `Algorithms`
 
 </td>
 </tr>
@@ -99,20 +87,25 @@ An **F1 Pit Wall** race strategy &amp; live telemetry suite. Lights go out right
 <br/>
 
 <img src="./assets/sec_telemetry.svg" width="100%" alt="02 // Live Telemetry"/>
-<img src="./assets/telemetry.svg" width="100%" alt="Live GitHub Pit Wall Telemetry — Language Mix, 52-week Commit Trace, HUD Gauges"/>
+<img src="./assets/telemetry.svg" width="100%" alt="Live F1 Telemetry Dashboard"/>
 
 <br/>
 
-<img src="./assets/sec_racecontrol.svg" width="100%" alt="03 // Race Control"/>
-<img src="./assets/race_control.svg" width="100%" alt="F1 Race Control, Podium, Standings & Latest Repository Pushes"/>
+<img src="./assets/sec_grid.svg" width="100%" alt="03 // Starting Grid"/>
+<img src="./assets/next_grid.svg" width="100%" alt="Starting Grid — Chronos, Mnemosyne, Pythia"/>
+
+<br/>
+
+<img src="./assets/sec_racecontrol.svg" width="100%" alt="04 // Race Control"/>
+<img src="./assets/race_control.svg" width="100%" alt="F1 Race Control and Timing Tower"/>
 
 <details>
-<summary><strong>📡 Expand clickable quick links (F1 Race Control &amp; Latest Pushes)</strong></summary>
+<summary><strong>📡 Expand clickable links (F1 Race Control &amp; Latest Pushes)</strong></summary>
 
 <br/>
 
 <!--F1:start-->
-🏁 **2026 Season Finale:** **Abu Dhabi Grand Prix** (`2026-12-06`) · Winner: **VER (Red Bull)** — Waiting for next calendar.
+**2026 Season Finale:** Abu Dhabi Grand Prix (`2026-12-06`) · Winner: **VER** (Red Bull)
 <!--F1:end-->
 
 <br/>
@@ -131,31 +124,26 @@ An **F1 Pit Wall** race strategy &amp; live telemetry suite. Lights go out right
 
 <br/>
 
-<img src="./assets/sec_strategy.svg" width="100%" alt="04 // Stint Strategy"/>
-<img src="./assets/stint_strategy.svg" width="100%" alt="2025 to Summer 2028 Engineering Stint Strategy"/>
-
-<br/>
-
-<img src="./assets/sec_stack.svg" width="100%" alt="05 // Toolbox & Stack"/>
+<img src="./assets/sec_stack.svg" width="100%" alt="05 // Pit Box Stack"/>
 
 <div align="center">
 
-![C](https://img.shields.io/badge/C-0d121a?style=for-the-badge&logo=c&logoColor=8FA3BF)
-![C++](https://img.shields.io/badge/C++-0d121a?style=for-the-badge&logo=cplusplus&logoColor=FF2D75)
-![Python](https://img.shields.io/badge/Python-0d121a?style=for-the-badge&logo=python&logoColor=00E5FF)
-![JavaScript](https://img.shields.io/badge/JavaScript-0d121a?style=for-the-badge&logo=javascript&logoColor=FFD600)
-![React](https://img.shields.io/badge/React-0d121a?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Three.js](https://img.shields.io/badge/Three.js-0d121a?style=for-the-badge&logo=threedotjs&logoColor=FFFFFF)
-![FastAPI](https://img.shields.io/badge/FastAPI-0d121a?style=for-the-badge&logo=fastapi&logoColor=00E676)
-![Scikit-Learn](https://img.shields.io/badge/scikit--learn-0d121a?style=for-the-badge&logo=scikitlearn&logoColor=F7931E)
-![CMake](https://img.shields.io/badge/CMake-0d121a?style=for-the-badge&logo=cmake&logoColor=00E676)
-![Git](https://img.shields.io/badge/Git-0d121a?style=for-the-badge&logo=git&logoColor=FF1E00)
+![C](https://img.shields.io/badge/C-0e131b?style=for-the-badge&logo=c&logoColor=9FB4CC)
+![C++](https://img.shields.io/badge/C++-0e131b?style=for-the-badge&logo=cplusplus&logoColor=FF2D75)
+![Python](https://img.shields.io/badge/Python-0e131b?style=for-the-badge&logo=python&logoColor=00E5FF)
+![JavaScript](https://img.shields.io/badge/JavaScript-0e131b?style=for-the-badge&logo=javascript&logoColor=FFD600)
+![React](https://img.shields.io/badge/React-0e131b?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-0e131b?style=for-the-badge&logo=threedotjs&logoColor=FFFFFF)
+![FastAPI](https://img.shields.io/badge/FastAPI-0e131b?style=for-the-badge&logo=fastapi&logoColor=00E676)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-0e131b?style=for-the-badge&logo=scikitlearn&logoColor=F7931E)
+![CMake](https://img.shields.io/badge/CMake-0e131b?style=for-the-badge&logo=cmake&logoColor=00E676)
+![Git](https://img.shields.io/badge/Git-0e131b?style=for-the-badge&logo=git&logoColor=E10600)
 
 </div>
 
 <br/>
 
-<img src="./assets/sec_track.svg" width="100%" alt="06 // Contribution Circuit"/>
+<img src="./assets/sec_track.svg" width="100%" alt="06 // Lap Circuit"/>
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/cdevansh043/cdevansh043/output/snake.svg" width="100%" alt="Animated F1 Contribution Snake"/>
@@ -167,6 +155,6 @@ An **F1 Pit Wall** race strategy &amp; live telemetry suite. Lights go out right
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-23 14:53 UTC**</sub>
+<sub>Last synced: **2026-12-23 14:44 UTC**</sub>
 <!--UPDATED:end-->
 </div>
