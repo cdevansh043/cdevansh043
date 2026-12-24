@@ -113,8 +113,8 @@ Consistent problem-solving logs in modern **C++** and **C** across [DCP](https:/
 <!--REPOS:start-->
 | Pos | Repository | Primary Stack | Last Pushed |
 | :---: | :--- | :---: | :---: |
-| **P1** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-23` |
-| **P2** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-23` |
+| **P1** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-24` |
+| **P2** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-24` |
 | **P3** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
 | **P4** | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | `2026-04-30` |
 | **P5** | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | `2026-04-29` |
@@ -155,6 +155,6 @@ Consistent problem-solving logs in modern **C++** and **C** across [DCP](https:/
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-24 06:01 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-24 13:51 UTC**</sub>
 <!--UPDATED:end-->
 </div>
