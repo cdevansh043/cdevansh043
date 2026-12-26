@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 07:33 UTC",
+  "updated_at": "2026-12-26 12:59 UTC",
   "updated_date": "2026-12-26",
   "profile": {
     "login": "cdevansh043",
@@ -13,15 +13,15 @@
   },
   "repos": [
     {
-      "name": "cdevansh043",
-      "html_url": "https://github.com/cdevansh043/cdevansh043",
-      "description": "",
-      "language": "Python",
+      "name": "DCP",
+      "html_url": "https://github.com/cdevansh043/DCP",
+      "description": "daily coding problems \ud83d\ude2d",
+      "language": "C++",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 113,
-      "pushed_at": "2026-12-26T07:33:10Z",
-      "created_at": "2025-08-11T16:28:41Z",
+      "size": 12,
+      "pushed_at": "2026-12-26T09:10:12Z",
+      "created_at": "2026-11-22T11:23:28Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -33,23 +33,23 @@
       "language": "Python",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 0,
-      "pushed_at": "2026-12-26T07:14:04Z",
+      "size": 49,
+      "pushed_at": "2026-12-26T08:06:09Z",
       "created_at": "2026-12-26T06:58:57Z",
       "homepage": "",
       "archived": false,
       "topics": []
     },
     {
-      "name": "DCP",
-      "html_url": "https://github.com/cdevansh043/DCP",
-      "description": "daily coding problems \ud83d\ude2d",
-      "language": "C++",
+      "name": "cdevansh043",
+      "html_url": "https://github.com/cdevansh043/cdevansh043",
+      "description": "",
+      "language": "Python",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 11,
-      "pushed_at": "2026-12-25T12:23:17Z",
-      "created_at": "2026-11-22T11:23:28Z",
+      "size": 166,
+      "pushed_at": "2026-12-26T07:33:47Z",
+      "created_at": "2025-08-11T16:28:41Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -154,16 +154,16 @@
     }
   ],
   "languages": {
-    "Python": 59967,
-    "C++": 26483,
-    "CMake": 400,
+    "C++": 27403,
+    "CMake": 428,
+    "Python": 87585,
+    "HTML": 14874,
     "C": 307818,
     "JavaScript": 14585,
-    "CSS": 878,
-    "HTML": 355
+    "CSS": 878
   },
   "contributions": {
-    "total": 177,
+    "total": 190,
     "active_days": 52,
     "longest_streak": 15,
     "current_streak": 6,
@@ -376,7 +376,7 @@
       },
       {
         "week": "2026-12-21",
-        "count": 38
+        "count": 51
       }
     ],
     "days_tracked": 371
