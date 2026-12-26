@@ -26,11 +26,11 @@
 <tr>
 <td width="50%" valign="top">
 
-### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
+### 📦 [Ai Agent Security Fix](https://github.com/cdevansh043/ai-agent-security-fix) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
 
-Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
+Public `Python` repository — updated `2026-12-26`.
 
-`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-23`
+`Python` &nbsp;·&nbsp; `2026-12-26`
 
 </td>
 <td width="50%" valign="top">
@@ -39,11 +39,20 @@ Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tre
 
 daily coding problems 😭
 
-`C++` &nbsp;·&nbsp; `2026-12-23`
+`C++` &nbsp;·&nbsp; `2026-12-25`
 
 </td>
 </tr>
 <tr>
+<td width="50%" valign="top">
+
+### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
+
+Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
+
+`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-24`
+
+</td>
 <td width="50%" valign="top">
 
 ### 📦 [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) &nbsp; ![badge](https://img.shields.io/badge/STACK-C-9FB4CC?style=flat-square&labelColor=0e131b)
@@ -53,6 +62,8 @@ Just Trying 100 Days Of DSA
 `C` &nbsp;·&nbsp; `2026-05-01`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![badge](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
@@ -62,8 +73,6 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 `C++` `Queues` `Priority Queue` `Stack` &nbsp;·&nbsp; `2026-04-30`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0e131b)
@@ -71,15 +80,6 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 laps** and **46 Grand Prix** weekends (2023–24 telemetry). Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`).
 
 `Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-04-29`
-
-</td>
-<td width="50%" valign="top">
-
-### 📡 [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![badge](https://img.shields.io/badge/DEMO-LIVE-E10600?style=flat-square&labelColor=0e131b)
-
-Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 3D facial landmarks** over WebSockets (`~1,500 → <20 Kbps`, **98% reduction**).
-
-`React` `Three.js` `FastAPI` `MediaPipe` &nbsp;·&nbsp; <a href="https://neural-cast-topaz.vercel.app">Live demo →</a> · `2026-03-29`
 
 </td>
 </tr>
@@ -94,8 +94,9 @@ Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 
 <!--ALLREPOS:start-->
 | Repository | Stack | Description | Updated |
 | :--- | :---: | :--- | :---: |
-| [exhume](https://github.com/cdevansh043/exhume) | `Python` | — | `2026-12-23` |
-| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-23` |
+| [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | — | `2026-12-26` |
+| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-25` |
+| [exhume](https://github.com/cdevansh043/exhume) | `Python` | — | `2026-12-24` |
 | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | Just Trying 100 Days Of DSA | `2026-05-01` |
 | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | A terminal-based traffic simulation built in C++ for a Data Structures & Algorithms (DSA)… | `2026-04-30` |
 | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | A supervised machine learning system that predicts the optimal lap for an F1 driver to ta… | `2026-04-29` |
@@ -135,11 +136,11 @@ Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 
 <!--REPOS:start-->
 | Pos | Repository | Primary Stack | Last Pushed |
 | :---: | :--- | :---: | :---: |
-| **P1** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-23` |
-| **P2** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-23` |
-| **P3** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
-| **P4** | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | `2026-04-30` |
-| **P5** | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | `2026-04-29` |
+| **P1** | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | `2026-12-26` |
+| **P2** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-25` |
+| **P3** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-24` |
+| **P4** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
+| **P5** | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | `2026-04-30` |
 <!--REPOS:end-->
 
 </details>
@@ -177,6 +178,6 @@ Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-23 14:44 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-26 07:33 UTC**</sub>
 <!--UPDATED:end-->
 </div>
