@@ -21,68 +21,90 @@
 
 <img src="./assets/sec_garage.svg" width="100%" alt="01 // The Garage"/>
 
+<!--GARAGE:start-->
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![Active](https://img.shields.io/badge/STATUS-IN_PROGRESS-00E676?style=flat-square&labelColor=0e131b)
+### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
 
 Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
 
-`Python` `tree-sitter` `C` `Static Analysis`
+`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-23`
 
 </td>
 <td width="50%" valign="top">
 
-### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![AUC](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0e131b)
+### 📦 [DCP](https://github.com/cdevansh043/DCP) &nbsp; ![badge](https://img.shields.io/badge/STATUS-ACTIVE-00E676?style=flat-square&labelColor=0e131b)
+
+daily coding problems 😭
+
+`C++` &nbsp;·&nbsp; `2026-12-23`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📦 [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) &nbsp; ![badge](https://img.shields.io/badge/STACK-C-9FB4CC?style=flat-square&labelColor=0e131b)
+
+Just Trying 100 Days Of DSA
+
+`C` &nbsp;·&nbsp; `2026-05-01`
+
+</td>
+<td width="50%" valign="top">
+
+### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![badge](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
+
+Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **Priority Queue**, and **Stack** (event log & undo) in real time.
+
+`C++` `Queues` `Priority Queue` `Stack` &nbsp;·&nbsp; `2026-04-30`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0e131b)
 
 Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 laps** and **46 Grand Prix** weekends (2023–24 telemetry). Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`).
 
-`Python` `XGBoost` `Telemetry` `Scikit-Learn`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![DSA](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
-
-Terminal-based urban traffic &amp; emergency dispatch engine combining **Queue**, **Priority Queue**, and **Stack** (event log &amp; undo) in real time.
-
-`C++` `Queues` `Priority Queue` `Stack`
+`Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-04-29`
 
 </td>
 <td width="50%" valign="top">
 
-### 📡 [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![Live](https://img.shields.io/badge/DEMO-LIVE-E10600?style=flat-square&labelColor=0e131b)
+### 📡 [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![badge](https://img.shields.io/badge/DEMO-LIVE-E10600?style=flat-square&labelColor=0e131b)
 
 Generative bandwidth protocol (**ET Gen AI Hackathon 2025**) transmitting **478 3D facial landmarks** over WebSockets (`~1,500 → <20 Kbps`, **98% reduction**).
 
-`React` `Three.js` `FastAPI` `MediaPipe` · <a href="https://neural-cast-topaz.vercel.app">Live demo →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### ⚙️ [Advanced Mini Compiler](https://github.com/cdevansh043/advanced-mini-complier) &nbsp; ![C](https://img.shields.io/badge/LANG-PURE_C-9FB4CC?style=flat-square&labelColor=0e131b)
-
-Custom language interpreter &amp; compiler in **C** (`45 KB+`): ints/floats/strings, arrays, logical &amp; compound operators, loops, interactive **REPL**, and **symbol table views**.
-
-`C` `Compilers` `AST` `REPL`
-
-</td>
-<td width="50%" valign="top">
-
-### 🧮 [DSA &amp; Daily Coding](https://github.com/cdevansh043/DCP) &nbsp; ![Active](https://img.shields.io/badge/GRIND-C++-00E5FF?style=flat-square&labelColor=0e131b)
-
-Consistent problem-solving logs in modern **C++** and **C** across [DCP](https://github.com/cdevansh043/DCP), [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA), and [100DaysOfCode](https://github.com/cdevansh043/100DaysOfCode).
-
-`C++` `C` `CMake` `Algorithms`
+`React` `Three.js` `FastAPI` `MediaPipe` &nbsp;·&nbsp; <a href="https://neural-cast-topaz.vercel.app">Live demo →</a> · `2026-03-29`
 
 </td>
 </tr>
 </table>
+<!--GARAGE:end-->
+
+<details>
+<summary><strong>🗂️ View all public repositories (auto-updated)</strong></summary>
+
+<br/>
+
+<!--ALLREPOS:start-->
+| Repository | Stack | Description | Updated |
+| :--- | :---: | :--- | :---: |
+| [exhume](https://github.com/cdevansh043/exhume) | `Python` | — | `2026-12-23` |
+| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-23` |
+| [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | Just Trying 100 Days Of DSA | `2026-05-01` |
+| [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | A terminal-based traffic simulation built in C++ for a Data Structures & Algorithms (DSA)… | `2026-04-30` |
+| [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | A supervised machine learning system that predicts the optimal lap for an F1 driver to ta… | `2026-04-29` |
+| [neural-cast](https://github.com/cdevansh043/neural-cast) · [demo](https://neural-cast-topaz.vercel.app) | `JavaScript` | — | `2026-03-29` |
+| [100DaysOfCode](https://github.com/cdevansh043/100DaysOfCode) | `C` | Trying 100 Days Of Code 😁 | `2025-12-02` |
+| [advanced-mini-complier](https://github.com/cdevansh043/advanced-mini-complier) | `C` | — | `2025-11-30` |
+<!--ALLREPOS:end-->
+
+</details>
 
 <br/>
 
@@ -113,8 +135,8 @@ Consistent problem-solving logs in modern **C++** and **C** across [DCP](https:/
 <!--REPOS:start-->
 | Pos | Repository | Primary Stack | Last Pushed |
 | :---: | :--- | :---: | :---: |
-| **P1** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-25` |
-| **P2** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-24` |
+| **P1** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-23` |
+| **P2** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-23` |
 | **P3** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
 | **P4** | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | `2026-04-30` |
 | **P5** | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | `2026-04-29` |
@@ -155,6 +177,6 @@ Consistent problem-solving logs in modern **C++** and **C** across [DCP](https:/
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-26 05:51 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-23 14:44 UTC**</sub>
 <!--UPDATED:end-->
 </div>

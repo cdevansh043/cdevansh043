@@ -1,31 +1,50 @@
-name: Update profile
+name: Grand Prix F1 Profile Telemetry
+
 on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/**"]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/profile.yml"
+
 permissions:
   contents: write
-concurrency: profile
+
+concurrency:
+  group: f1-grandprix-profile
+  cancel-in-progress: true
+
 jobs:
-  update:
+  telemetry:
+    name: Refresh Telemetry & SVGs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: python3 scripts/update_readme.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit if changed
-        run: |
+          PROFILE_USER: ${{ github.repository_owner }}
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || { git commit -am "chore: refresh live timing"; git push; }
+          git add assets/ data/ README.md
+          git diff --cached --quiet || { git commit -m "chore(pitwall): refresh live telemetry"; git push; }
+
+  snake:
+    name: Generate F1 Contribution Snake
+    runs-on: ubuntu-latest
+    steps:
       - uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: cdevansh043
-          outputs: dist/snake.svg?palette=github-dark
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=#e10600&color_dots=#0e131b,#420c0e,#801215,#be181c,#e10600
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

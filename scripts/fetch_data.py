@@ -87,6 +87,7 @@ def fetch_repos_and_languages(token: str | None) -> tuple[list[dict[str, Any]], 
                 "created_at": r.get("created_at", ""),
                 "homepage": r.get("homepage") or "",
                 "archived": bool(r.get("archived", False)),
+                "topics": list(r.get("topics") or []),
             }
         )
         # Skip the profile README repo itself from language telemetry so code projects shine
