@@ -30,7 +30,7 @@
 
 daily coding problems 😭
 
-`C++` &nbsp;·&nbsp; `2026-12-26`
+`C++` &nbsp;·&nbsp; `2026-12-27`
 
 </td>
 <td width="50%" valign="top">
@@ -94,7 +94,7 @@ Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 la
 <!--ALLREPOS:start-->
 | Repository | Stack | Description | Updated |
 | :--- | :---: | :--- | :---: |
-| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-26` |
+| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-27` |
 | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | — | `2026-12-26` |
 | [exhume](https://github.com/cdevansh043/exhume) | `Python` | — | `2026-12-24` |
 | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | Just Trying 100 Days Of DSA | `2026-05-01` |
@@ -136,7 +136,7 @@ Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 la
 <!--REPOS:start-->
 | Pos | Repository | Primary Stack | Last Pushed |
 | :---: | :--- | :---: | :---: |
-| **P1** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-26` |
+| **P1** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-27` |
 | **P2** | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | `2026-12-26` |
 | **P3** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-24` |
 | **P4** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
@@ -178,6 +178,6 @@ Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 la
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-27 05:42 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-27 13:14 UTC**</sub>
 <!--UPDATED:end-->
 </div>
