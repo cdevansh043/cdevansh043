@@ -1,31 +1,17 @@
 {
-  "updated_at": "2026-12-28 06:28 UTC",
+  "updated_at": "2026-12-28 22:26 UTC",
   "updated_date": "2026-12-28",
   "profile": {
     "login": "cdevansh043",
     "name": "Devansh Chauhan",
     "bio": "\ud83d\udcbb Second-Year CSE Student | Aspiring SWE",
     "location": "India",
-    "public_repos": 10,
+    "public_repos": 11,
     "followers": 1,
     "following": 0,
     "created_at": "2025-08-03T12:03:31Z"
   },
   "repos": [
-    {
-      "name": "cdevansh043",
-      "html_url": "https://github.com/cdevansh043/cdevansh043",
-      "description": "",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "size": 196,
-      "pushed_at": "2026-12-28T06:28:23Z",
-      "created_at": "2025-08-11T16:28:41Z",
-      "homepage": "",
-      "archived": false,
-      "topics": []
-    },
     {
       "name": "DCP",
       "html_url": "https://github.com/cdevansh043/DCP",
@@ -33,9 +19,23 @@
       "language": "C++",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 13,
-      "pushed_at": "2026-12-27T11:28:15Z",
+      "size": 14,
+      "pushed_at": "2026-12-28T11:08:24Z",
       "created_at": "2026-11-22T11:23:28Z",
+      "homepage": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "cdevansh043",
+      "html_url": "https://github.com/cdevansh043/cdevansh043",
+      "description": "",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 204,
+      "pushed_at": "2026-12-28T06:28:40Z",
+      "created_at": "2025-08-11T16:28:41Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -154,8 +154,8 @@
     }
   ],
   "languages": {
-    "C++": 28358,
-    "CMake": 456,
+    "C++": 29225,
+    "CMake": 484,
     "Python": 87585,
     "HTML": 14874,
     "C": 307818,
@@ -163,10 +163,10 @@
     "CSS": 878
   },
   "contributions": {
-    "total": 191,
-    "active_days": 53,
+    "total": 193,
+    "active_days": 54,
     "longest_streak": 15,
-    "current_streak": 7,
+    "current_streak": 8,
     "peak_day_count": 28,
     "peak_day_date": "2026-05-01",
     "weekly": [
@@ -376,7 +376,7 @@
       },
       {
         "week": "2026-12-28",
-        "count": 0
+        "count": 2
       }
     ],
     "days_tracked": 366
