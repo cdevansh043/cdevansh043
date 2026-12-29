@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 07:04 UTC",
+  "updated_at": "2026-12-29 19:56 UTC",
   "updated_date": "2026-12-29",
   "profile": {
     "login": "cdevansh043",
@@ -13,29 +13,29 @@
   },
   "repos": [
     {
-      "name": "cdevansh043",
-      "html_url": "https://github.com/cdevansh043/cdevansh043",
-      "description": "",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "size": 211,
-      "pushed_at": "2026-12-28T22:26:19Z",
-      "created_at": "2025-08-11T16:28:41Z",
-      "homepage": "",
-      "archived": false,
-      "topics": []
-    },
-    {
       "name": "DCP",
       "html_url": "https://github.com/cdevansh043/DCP",
       "description": "daily coding problems \ud83d\ude2d",
       "language": "C++",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 14,
-      "pushed_at": "2026-12-28T11:08:24Z",
+      "size": 16,
+      "pushed_at": "2026-12-29T14:33:13Z",
       "created_at": "2026-11-22T11:23:28Z",
+      "homepage": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "cdevansh043",
+      "html_url": "https://github.com/cdevansh043/cdevansh043",
+      "description": "",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 212,
+      "pushed_at": "2026-12-29T07:04:12Z",
+      "created_at": "2025-08-11T16:28:41Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -154,8 +154,8 @@
     }
   ],
   "languages": {
-    "C++": 29225,
-    "CMake": 484,
+    "C++": 32189,
+    "CMake": 512,
     "Python": 87585,
     "HTML": 14874,
     "C": 307818,
@@ -163,10 +163,10 @@
     "CSS": 878
   },
   "contributions": {
-    "total": 193,
-    "active_days": 54,
+    "total": 194,
+    "active_days": 55,
     "longest_streak": 15,
-    "current_streak": 8,
+    "current_streak": 9,
     "peak_day_count": 28,
     "peak_day_date": "2026-05-01",
     "weekly": [
@@ -376,7 +376,7 @@
       },
       {
         "week": "2026-12-28",
-        "count": 2
+        "count": 3
       }
     ],
     "days_tracked": 367
