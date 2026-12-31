@@ -69,7 +69,7 @@ STARTING_GRID = [
         "tyre_col": RED,
         "name": "CHRONOS",
         "cat": "F1 DATA · STREAMING · ML",
-        "status": "UP NEXT",
+        "status": "NEXT",
         "livery": RED,
         "summary": "Live race replay & pit-strategy sim",
         "detail": "Kafka → C++ → TSDB · Monte Carlo engine",
@@ -119,6 +119,34 @@ def team_color(name: str) -> str:
     return RED
 
 
+REDUCED_MOTION_CSS = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
+
+
+def svg_root(prefix: str, w: int, h: int, title: str, desc: str, body: str, extra_css: str = "") -> str:
+    """Wrap `body` in an accessible <svg> root.
+
+    Emits role="img", <title id>, <desc id>, aria-labelledby, and a <style> that
+    holds `extra_css` (keyframes and classes) plus the prefers-reduced-motion rule.
+    `title` and `desc` are plain text and are escaped here.
+    """
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-labelledby="{prefix}-t {prefix}-d">\n'
+        f'  <title id="{prefix}-t">{esc(title)}</title>\n'
+        f'  <desc id="{prefix}-d">{esc(desc)}</desc>\n'
+        f'  <style>{extra_css}{REDUCED_MOTION_CSS}</style>\n'
+        f'{body}\n</svg>\n'
+    )
+
+
+def blink_css(p: str) -> str:
+    """Opacity blink. Set `--lo` (minimum opacity) and `animation-duration` inline."""
+    return (
+        f".{p}-blink{{animation:{p}-blink 1s ease-in-out infinite}}"
+        f"@keyframes {p}-blink{{50%{{opacity:var(--lo,.15)}}}}"
+    )
+
+
 def shared_defs(p: str) -> str:
     return f"""
   <defs>
@@ -154,9 +182,10 @@ def kerb_strip(y: int, w: int = 1200, h: int = 7, seg: int = 24) -> str:
     )
 
 
-def topdown_car(body_col: str, accent_col: str, helmet_col: str, glow_id: str, dur: str, begin: str, path: str) -> str:
+def topdown_car(body_col: str, accent_col: str, helmet_col: str, glow_id: str, dur: str, begin: str) -> str:
+    """Top-down car. Driven along the track by the `hdr-car` CSS class (offset-path)."""
     return (
-        f'<g>'
+        f'<g class="hdr-car" style="animation-duration:{dur};animation-delay:{begin}">'
         f'<line x1="-56" y1="0" x2="-24" y2="0" stroke="{accent_col}" stroke-width="2" opacity="0.65"/>'
         f'<line x1="-44" y1="-6.5" x2="-22" y2="-6.5" stroke="{body_col}" stroke-width="1.3" opacity="0.48"/>'
         f'<line x1="-44" y1="6.5" x2="-22" y2="6.5" stroke="{body_col}" stroke-width="1.3" opacity="0.48"/>'
@@ -170,9 +199,7 @@ def topdown_car(body_col: str, accent_col: str, helmet_col: str, glow_id: str, d
         f'<ellipse cx="-2" cy="0" rx="5.5" ry="3" fill="#090c12"/>'
         f'<circle cx="-1" cy="0" r="2.2" fill="{helmet_col}"/>'
         f'<path d="M 19 -11 L 24 -9.2 L 24 9.2 L 19 11 L 21 0 Z" fill="{body_col}" stroke="#fff" stroke-width="0.6"/>'
-        f'<circle cx="-26.5" cy="0" r="2.2" fill="{RED_BRIGHT}" filter="url(#{glow_id})">'
-        f'<animate attributeName="opacity" values="1;0.15;1" dur="0.34s" repeatCount="indefinite"/></circle>'
-        f'<animateMotion dur="{dur}" begin="{begin}" repeatCount="indefinite" rotate="auto" path="{path}"/>'
+        f'<circle class="hdr-blink" style="--lo:.15;animation-duration:.34s" cx="-26.5" cy="0" r="2.2" fill="{RED_BRIGHT}" filter="url(#{glow_id})"/>'
         f'</g>'
     )
 
@@ -222,18 +249,21 @@ def build_header(data: dict[str, Any]) -> str:
     s3 = "M 790 238 C 890 240 915 292 1005 288 L 1155 288"
 
     lights = []
+    light_css: list[str] = []
     for i in range(5):
         cx = 928 + i * 44
         ton = round(0.10 + i * 0.10, 2)
         lights.append(
             f'<rect x="{cx - 16}" y="48" width="32" height="56" rx="7" fill="#070a10" stroke="#2d394c" stroke-width="1.4"/>'
             f'<circle cx="{cx}" cy="63" r="7" fill="#18202e"/>'
-            f'<circle cx="{cx}" cy="87" r="9.5" fill="#2c1215">'
-            f'<animate attributeName="fill" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="#2c1215;{RED};#2c1215" keyTimes="0;{ton};0.78"/>'
-            f'</circle>'
-            f'<circle cx="{cx}" cy="87" r="12" fill="{RED}" opacity="0" filter="url(#hdr-glow-red)">'
-            f'<animate attributeName="opacity" dur="5.2s" repeatCount="indefinite" calcMode="discrete" values="0;0.82;0" keyTimes="0;{ton};0.78"/>'
-            f'</circle>'
+            f'<circle class="hdr-lf{i}" cx="{cx}" cy="87" r="9.5" fill="#2c1215"/>'
+            f'<circle class="hdr-lg{i}" cx="{cx}" cy="87" r="12" fill="{RED}" opacity="0" filter="url(#hdr-glow-red)"/>'
+        )
+        light_css.append(
+            f".hdr-lf{i}{{animation:hdr-lf{i} 5.2s step-end infinite}}"
+            f"@keyframes hdr-lf{i}{{0%{{fill:#2c1215}}{ton * 100:g}%{{fill:{RED}}}78%{{fill:#2c1215}}100%{{fill:#2c1215}}}}"
+            f".hdr-lg{i}{{animation:hdr-lg{i} 5.2s step-end infinite}}"
+            f"@keyframes hdr-lg{i}{{0%{{opacity:0}}{ton * 100:g}%{{opacity:.82}}78%{{opacity:0}}100%{{opacity:0}}}}"
         )
 
     radios = [
@@ -244,24 +274,40 @@ def build_header(data: dict[str, Any]) -> str:
     ]
     radio_svg = []
     for idx, line in enumerate(radios):
-        vals = ";".join("1" if j == idx else "0" for j in range(len(radios)))
         radio_svg.append(
-            f'<text x="72" y="189" font-family="{FONT_MONO}" font-size="13.8" font-weight="700" '
-            f'fill="{CYAN}" letter-spacing="0.4" opacity="{"1" if idx == 0 else "0"}">'
-            f'{line}<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" values="{vals}"/></text>'
+            f'<text class="hdr-radio" style="animation-delay:{idx * 14 / len(radios):g}s" x="72" y="189" '
+            f'font-family="{FONT_MONO}" font-size="13.8" font-weight="700" '
+            f'fill="{CYAN}" letter-spacing="0.4" opacity="{"1" if idx == 0 else "0"}">{line}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 348" width="1200" height="348" role="img" aria-label="{esc(name)} — Grand Prix Pit Wall">
-  {shared_defs("hdr")}
+    css = (
+        blink_css("hdr")
+        + "".join(light_css)
+        + "@keyframes hdr-radio{0%,24.99%{opacity:1}25%,100%{opacity:0}}"
+        + ".hdr-radio{animation:hdr-radio 14s step-end infinite}"
+        + "@keyframes hdr-sheen{from{transform:translateX(0)}to{transform:translateX(780px)}}"
+        + ".hdr-sheen{animation:hdr-sheen 4.4s linear infinite}"
+        + "@keyframes hdr-dash{to{stroke-dashoffset:-48}}"
+        + ".hdr-dash{animation:hdr-dash .65s linear infinite}"
+        + f".hdr-car{{offset-path:path('{track_path}');offset-rotate:auto;animation:hdr-drive 4.3s linear infinite}}"
+        + "@keyframes hdr-drive{from{offset-distance:0%}to{offset-distance:100%}}"
+        + "@supports not (offset-path:path('M 0 0')){.hdr-car{transform:translate(45px,288px)}}"
+    )
+    title = f"{name} — Grand Prix pit wall banner"
+    desc = (
+        f"Profile banner styled as an F1 pit wall for {name}, car number 43. "
+        f"It shows {repo_count} repositories and {total_contrib} commits in the last year, "
+        "a team radio line, five starting lights, and three cars racing around a circuit."
+    )
+    body = f"""  {shared_defs("hdr")}
   <defs>
     <clipPath id="hdr-clip"><rect width="1200" height="348" rx="18"/></clipPath>
-    <linearGradient id="hdr-sheen" x1="-100%" y1="0%" x2="0%" y2="0%">
+    <linearGradient id="hdr-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
       <stop offset="50%" stop-color="#fff" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-100%;200%" dur="4.4s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;300%" dur="4.4s" repeatCount="indefinite"/>
     </linearGradient>
+    <clipPath id="hdr-nameclip"><text x="142" y="108" font-family="{FONT_SANS}" font-size="56" font-weight="900" font-style="italic" letter-spacing="2.2">{esc(name)}</text></clipPath>
     <radialGradient id="hdr-r1" cx="12%" cy="22%" r="46%">
       <stop offset="0%" stop-color="{RED}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="{RED}" stop-opacity="0"/>
@@ -296,9 +342,7 @@ def build_header(data: dict[str, Any]) -> str:
     <!-- Top Live Rail -->
     <rect width="1200" height="38" fill="#05070b" opacity="0.94"/>
     <rect width="8" height="38" fill="{RED}"/>
-    <circle cx="28" cy="19" r="4.5" fill="{RED}" filter="url(#hdr-glow-red)">
-      <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
-    </circle>
+    <circle class="hdr-blink" style="--lo:.2;animation-duration:1.1s" cx="28" cy="19" r="4.5" fill="{RED}" filter="url(#hdr-glow-red)"/>
     <text x="42" y="23.5" font-family="{FONT_MONO}" font-size="11.2" font-weight="800" fill="{TEXT}" letter-spacing="2">
       GRAND PRIX // PIT WALL LIVE
     </text>
@@ -317,11 +361,11 @@ def build_header(data: dict[str, Any]) -> str:
     </g>
 
     <text x="142" y="108" font-family="{FONT_SANS}" font-size="56" font-weight="900" font-style="italic" fill="{TEXT}" letter-spacing="2.2">{esc(name)}</text>
-    <text x="142" y="108" font-family="{FONT_SANS}" font-size="56" font-weight="900" font-style="italic" fill="url(#hdr-sheen)" letter-spacing="2.2">{esc(name)}</text>
+    <g clip-path="url(#hdr-nameclip)"><rect class="hdr-sheen" x="-30" y="50" width="130" height="70" fill="url(#hdr-sheen)"/></g>
 
     <rect x="144" y="121" width="4" height="16" fill="{RED}"/>
     <text x="157" y="134" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{TEXT_DIM}" letter-spacing="1.7">
-      DEV <tspan fill="{RED}">//</tspan> SYSTEMS &amp; APPLIED ML ENGINEER <tspan fill="{YELLOW}">//</tspan> SECOND-YEAR CSE @ INDIA
+      CSE (AI/ML) student · systems &amp; ML
     </text>
 
     <!-- Team Radio Bar -->
@@ -358,9 +402,7 @@ def build_header(data: dict[str, Any]) -> str:
     <path d="{s1}" fill="none" stroke="{RED}" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
     <path d="{s2}" fill="none" stroke="{CYAN}" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
     <path d="{s3}" fill="none" stroke="{PURPLE}" stroke-width="2.6" opacity="0.82" stroke-linecap="round"/>
-    <path d="{track_path}" fill="none" stroke="#e8eff8" stroke-width="1.6" stroke-dasharray="10 14" opacity="0.48">
-      <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="0.65s" repeatCount="indefinite"/>
-    </path>
+    <path d="{track_path}" fill="none" stroke="#e8eff8" stroke-width="1.6" stroke-dasharray="10 14" opacity="0.48" class="hdr-dash"/>
 
     <!-- Checkered Start/Finish Line -->
     <g transform="translate(88, 276)">
@@ -371,21 +413,19 @@ def build_header(data: dict[str, Any]) -> str:
     </g>
 
     <!-- 3-Car Battle on Track! -->
-    {topdown_car(RED, "#ffffff", YELLOW, "hdr-glow-red", "4.3s", "0s", track_path)}
-    {topdown_car(RACING_BLUE, YELLOW, "#ffffff", "hdr-glow-cyan", "4.3s", "-1.1s", track_path)}
-    {topdown_car(PAPAYA, "#111", CYAN, "hdr-glow-cyan", "4.3s", "-2.4s", track_path)}
+    {topdown_car(RED, "#ffffff", YELLOW, "hdr-glow-red", "4.3s", "0s")}
+    {topdown_car(RACING_BLUE, YELLOW, "#ffffff", "hdr-glow-cyan", "4.3s", "-1.1s")}
+    {topdown_car(PAPAYA, "#111", CYAN, "hdr-glow-cyan", "4.3s", "-2.4s")}
 
     <!-- FIA Red/White Rumble Kerb Bottom Edge -->
     {kerb_strip(341, 1200, 7, 24)}
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="346.5" rx="17.5" fill="none" stroke="{BORDER_BRIGHT}" stroke-width="1.5"/>
-</svg>
-"""
+  <rect x="0.75" y="0.75" width="1198.5" height="346.5" rx="17.5" fill="none" stroke="{BORDER_BRIGHT}" stroke-width="1.5"/>"""
+    return svg_root("hdr", 1200, 348, title, desc, body, css)
 
 
 def build_section_bar(p: str, idx: str, title: str, subtitle: str, accent: str) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="{esc(title)}">
-  <defs>
+    body = f"""  <defs>
     <linearGradient id="{p}-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{accent}"/>
       <stop offset="40%" stop-color="{accent}" stop-opacity="0.45"/>
@@ -397,15 +437,13 @@ def build_section_bar(p: str, idx: str, title: str, subtitle: str, accent: str) 
   <text x="27" y="32" text-anchor="middle" font-family="{FONT_MONO}" font-size="15.5" font-weight="800" fill="#07090e">{esc(idx)}</text>
   <text x="74" y="33" font-family="{FONT_SANS}" font-size="21" font-weight="900" font-style="italic" fill="{TEXT}" letter-spacing="1.8">{esc(title)}</text>
   <text x="1174" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{TEXT_DIM}" letter-spacing="1.5">{esc(subtitle)}</text>
-  <rect x="62" y="49" width="1122" height="3" fill="url(#{p}-g)"/>
-</svg>
-"""
+  <rect x="62" y="49" width="1122" height="3" fill="url(#{p}-g)"/>"""
+    return svg_root(p, 1200, 52, f"Section {idx}: {title}", f"Section divider {idx}, {title}. {subtitle}.", body)
 
 
 def build_telemetry(data: dict[str, Any]) -> str:
     languages = data.get("languages", {})
     contrib = data.get("contributions", {})
-    profile = data.get("profile", {})
     repos = data.get("repos", [])
 
     total_bytes = sum(languages.values()) or 1
@@ -436,8 +474,7 @@ def build_telemetry(data: dict[str, Any]) -> str:
             f'<circle cx="42" cy="{y - 4}" r="5" fill="{col}"/>'
             f'<text x="56" y="{y}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{TEXT}">{esc(lang)}</text>'
             f'<rect x="150" y="{y - 9.5}" width="108" height="9" rx="4" fill="#182230"/>'
-            f'<rect x="150" y="{y - 9.5}" width="{fw:.1f}" height="9" rx="4" fill="{col}">'
-            f'<animate attributeName="width" from="0" to="{fw:.1f}" dur="1.1s" fill="freeze"/></rect>'
+            f'<rect class="tel-bar" x="150" y="{y - 9.5}" width="{fw:.1f}" height="9" rx="4" fill="{col}"/>'
             f'<text x="372" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_DIM}">{pct:4.1f}% · {kb:3.0f}K</text>'
         )
 
@@ -454,25 +491,36 @@ def build_telemetry(data: dict[str, Any]) -> str:
     pval = counts[pidx]
 
     repo_count = len([r for r in repos if not r.get("archived")])
-    total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
     active_days = int(contrib.get("active_days", 0))
     total_contrib = int(contrib.get("total", 0))
-    followers = int(profile.get("followers", 0))
 
     def tyre_gauge(cx: int, cy: int, r: int, compound_col: str, val: str, lbl: str, sub: str) -> str:
         """Pirelli-inspired F1 slick tyre compound gauge."""
         return (
             f'<circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="#080b10" stroke="#2c3545" stroke-width="2"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r - 2}" fill="none" stroke="{compound_col}" stroke-width="4.5" stroke-dasharray="48 12" opacity="0.92">'
-            f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r - 10}" fill="{BG_CARD}" stroke="#263042" stroke-width="1"/>'
-            f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" font-family="{FONT_MONO}" font-size="16" font-weight="800" fill="{TEXT}">{esc(val)}</text>'
-            f'<text x="{cx}" y="{cy + 52}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{compound_col}" letter-spacing="1.2">{esc(lbl)}</text>'
-            f'<text x="{cx}" y="{cy + 65}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{TEXT_MUTED}">{esc(sub)}</text>'
+            f'<circle class="tel-spin" cx="{cx}" cy="{cy}" r="{r - 2}" fill="none" stroke="{compound_col}" stroke-width="4.5" stroke-dasharray="40 12" opacity="0.92"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r - 8}" fill="{BG_CARD}" stroke="#263042" stroke-width="1"/>'
+            f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="14" font-weight="800" fill="{TEXT}">{esc(val)}</text>'
+            f'<text x="{cx}" y="{cy + 48}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{compound_col}" letter-spacing="1.2">{esc(lbl)}</text>'
+            f'<text x="{cx}" y="{cy + 61}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{TEXT_MUTED}">{esc(sub)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 328" width="1200" height="328" role="img" aria-label="Live F1 Telemetry Dashboard">
-  {shared_defs("tel")}
+    css = (
+        ".tel-bar{transform-box:fill-box;transform-origin:left center;animation:tel-grow 1.1s ease-out}"
+        "@keyframes tel-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+        ".tel-spin{transform-box:fill-box;transform-origin:center;animation:tel-rot 14s linear infinite}"
+        "@keyframes tel-rot{to{transform:rotate(360deg)}}"
+        ".tel-scan{animation:tel-sweep 8.5s linear infinite}"
+        f"@keyframes tel-sweep{{0%,100%{{transform:translateX(0)}}50%{{transform:translateX({gw}px)}}}}"
+    )
+    title = "Live F1 telemetry dashboard"
+    desc = (
+        f"GitHub activity styled as race telemetry: language mix, weekly commit trace over 52 weeks "
+        f"(one-year total {total_contrib}, active days {active_days}, best streak {int(contrib.get('longest_streak', 0))} days, "
+        f"peak day {int(contrib.get('peak_day_count', 0))} commits), and gauges for {repo_count} repositories, "
+        f"{active_days} active days and {total_contrib} commits."
+    )
+    body = f"""  {shared_defs("tel")}
   <defs>
     <clipPath id="tel-bc"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="7.5"/></clipPath>
     <linearGradient id="tel-area" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -514,17 +562,13 @@ def build_telemetry(data: dict[str, Any]) -> str:
     <text x="372" y="46" font-family="{FONT_MONO}" font-size="22" font-weight="800" fill="{GREEN}">{int(contrib.get("peak_day_count", 0))}</text>
   </g>
   <text x="432" y="148" font-family="{FONT_MONO}" font-size="10.2" fill="{TEXT_DIM}" letter-spacing="1">WEEKLY THROTTLE TRACE (COMMITS / WEEK)</text>
-  <text x="900" y="148" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{PURPLE}">CUR STREAK: {int(contrib.get("current_streak", 0))}d</text>
   {grid}
   <path d="{area_d}" fill="url(#tel-area)"/>
   <path d="{line_d}" fill="none" stroke="url(#tel-tr)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{PURPLE}" stroke="#fff" stroke-width="1.5"/>
   <rect x="{min(max(gx, px - 28), gx + gw - 58):.1f}" y="{max(gy - 10, py - 28):.1f}" width="56" height="17" rx="4" fill="#130d24" stroke="{PURPLE}"/>
   <text x="{min(max(gx + 28, px), gx + gw - 30):.1f}" y="{max(gy + 2, py - 16):.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{PURPLE}">PB {pval}</text>
-  <line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{CYAN}" stroke-width="1.5" opacity="0.55">
-    <animate attributeName="x1" values="{gx};{gx + gw};{gx}" dur="8.5s" repeatCount="indefinite"/>
-    <animate attributeName="x2" values="{gx};{gx + gw};{gx}" dur="8.5s" repeatCount="indefinite"/>
-  </line>
+  <g class="tel-scan"><line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{CYAN}" stroke-width="1.5" opacity="0.55"/></g>
   <text x="{gx}" y="{gy + gh + 20}" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">52W AGO</text>
   <text x="{gx + gw/2:.0f}" y="{gy + gh + 20}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">MID-SEASON</text>
   <text x="{gx + gw}" y="{gy + gh + 20}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">NOW</text>
@@ -533,48 +577,74 @@ def build_telemetry(data: dict[str, Any]) -> str:
   <rect x="940" y="18" width="242" height="292" rx="12" fill="{BG_PANEL}" stroke="{BORDER}"/>
   <rect x="940" y="18" width="242" height="4" rx="2" fill="{YELLOW}"/>
   <text x="958" y="48" font-family="{FONT_MONO}" font-size="11.2" font-weight="800" fill="{YELLOW}" letter-spacing="1.6">TYRE COMPOUNDS</text>
-  {tyre_gauge(1006, 114, 33, RED, str(repo_count), "SOFT [S]", "REPOS")}
-  {tyre_gauge(1116, 114, 33, YELLOW, str(active_days), "MED [M]", "ACTIVE D")}
-  {tyre_gauge(1006, 224, 33, WHITE_HARD, str(total_contrib), "HARD [H]", "COMMITS")}
-  {tyre_gauge(1116, 224, 33, GREEN, f"{followers}/{total_stars}", "INTER [I]", "FOL / ★")}
-</svg>
+  {tyre_gauge(985, 148, 28, RED, str(repo_count), "SOFT [S]", "REPOS")}
+  {tyre_gauge(1061, 148, 28, YELLOW, str(active_days), "MED [M]", "ACTIVE D")}
+  {tyre_gauge(1137, 148, 28, WHITE_HARD, str(total_contrib), "HARD [H]", "COMMITS")}
 """
+    return svg_root("tel", 1200, 328, title, desc, body, css)
 
 
 def build_next_grid(data: dict[str, Any]) -> str:
+    """Chronos as a wide NEXT card on row one; Mnemosyne and Pythia share row two."""
+    H = 366
     cards = []
-    cw, gap = 374, 21
-    for i, item in enumerate(STARTING_GRID):
-        x = 18 + i * (cw + gap)
+
+    def card(i: int, item: dict[str, Any], x: int, y: int, cw: int, ch: int, wide: bool) -> str:
         col = item["livery"]
-        cards.append(
-            f'<g transform="translate({x}, 24)">'
-            f'<rect width="{cw}" height="206" rx="12" fill="{BG_PANEL}" stroke="{BORDER_BRIGHT}"/>'
-            f'<clipPath id="sg-c{i}"><rect width="{cw}" height="206" rx="12"/></clipPath>'
+        head = (
+            f'<g transform="translate({x}, {y})">'
+            f'<rect width="{cw}" height="{ch}" rx="12" fill="{BG_PANEL}" stroke="{BORDER_BRIGHT}"/>'
+            f'<clipPath id="sg-c{i}"><rect width="{cw}" height="{ch}" rx="12"/></clipPath>'
             f'<g clip-path="url(#sg-c{i})"><rect width="{cw}" height="4" fill="{col}"/></g>'
             f'<text x="20" y="32" font-family="{FONT_MONO}" font-size="10.2" font-weight="800" fill="{col}" letter-spacing="1.4">{esc(item["pos"])} · {esc(item["tyre"])} · {esc(item["cat"])}</text>'
-            f'<g transform="translate(242, 46)">{mini_side_f1(col, 1.04)}</g>'
-            f'<text x="20" y="78" font-family="{FONT_SANS}" font-size="22.5" font-weight="900" font-style="italic" fill="{TEXT}" letter-spacing="1.0">{esc(item["name"])}</text>'
-            f'<rect x="20" y="90" width="76" height="19" rx="4" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-width="0.9"/>'
-            f'<text x="58" y="103" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{col}">{esc(item["status"])}</text>'
-            f'<text x="20" y="135" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(item["summary"])}</text>'
-            f'<text x="20" y="155" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_DIM}">{esc(item["detail"])}</text>'
-            f'<line x1="20" y1="170" x2="{cw - 20}" y2="170" stroke="{BORDER}"/>'
-            f'<text x="20" y="190" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">{esc(item["stack"])}</text>'
-            f'</g>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 254" width="1200" height="254" role="img" aria-label="Starting Grid — Chronos, Mnemosyne, Pythia">
-  {shared_defs("sg")}
-  <rect width="1200" height="254" rx="14" fill="url(#sg-carbon)" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>
-  {"".join(cards)}
-</svg>
-"""
+        if wide:
+            return (
+                head
+                + f'<g transform="translate({cw - 250}, 36)">{mini_side_f1(col, 2.0)}</g>'
+                + f'<text x="20" y="72" font-family="{FONT_SANS}" font-size="26" font-weight="900" font-style="italic" fill="{TEXT}" letter-spacing="1.0">{esc(item["name"])}</text>'
+                + f'<rect x="20" y="84" width="76" height="19" rx="4" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-width="0.9"/>'
+                + f'<text x="58" y="97" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{col}">{esc(item["status"])}</text>'
+                + f'<text x="330" y="70" font-family="{FONT_SANS}" font-size="15" font-weight="600" fill="{TEXT}">{esc(item["summary"])}</text>'
+                + f'<text x="330" y="94" font-family="{FONT_SANS}" font-size="12.5" fill="{TEXT_DIM}">{esc(item["detail"])}</text>'
+                + f'<line x1="20" y1="114" x2="{cw - 20}" y2="114" stroke="{BORDER}"/>'
+                + f'<text x="20" y="136" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}">{esc(item["stack"])}</text>'
+                + '</g>'
+            )
+        return (
+            head
+            + f'<g transform="translate({cw - 140}, 40)">{mini_side_f1(col, 1.04)}</g>'
+            + f'<text x="20" y="66" font-family="{FONT_SANS}" font-size="22.5" font-weight="900" font-style="italic" fill="{TEXT}" letter-spacing="1.0">{esc(item["name"])}</text>'
+            + f'<rect x="20" y="78" width="76" height="19" rx="4" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-width="0.9"/>'
+            + f'<text x="58" y="91" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{col}">{esc(item["status"])}</text>'
+            + f'<text x="20" y="120" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(item["summary"])}</text>'
+            + f'<text x="20" y="138" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_DIM}">{esc(item["detail"])}</text>'
+            + f'<line x1="20" y1="148" x2="{cw - 20}" y2="148" stroke="{BORDER}"/>'
+            + f'<text x="20" y="164" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">{esc(item["stack"])}</text>'
+            + '</g>'
+        )
+
+    full_w = 1164
+    cards.append(card(0, STARTING_GRID[0], 18, 20, full_w, 150, True))
+    half_w = (full_w - 21) // 2
+    for j, item in enumerate(STARTING_GRID[1:3]):
+        cards.append(card(j + 1, item, 18 + j * (half_w + 21), 184, half_w, 172, False))
+    body = (
+        f'  {shared_defs("sg")}\n'
+        f'  <rect width="1200" height="{H}" rx="14" fill="url(#sg-carbon)" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>\n'
+        f'  {"".join(cards)}'
+    )
+    return svg_root(
+        "sg", 1200, H,
+        "Starting Grid: Chronos, Mnemosyne, Pythia",
+        "Upcoming projects. Chronos is next: a live race replay and pit-strategy simulator. "
+        "Mnemosyne, a crash-safe key-value database, and Pythia, a C++ inference engine, are in design.",
+        body,
+    )
 
 
 def build_race_control(data: dict[str, Any]) -> str:
     f1 = data.get("f1", {})
-    repos = data.get("repos", [])
-    user = data.get("profile", {}).get("login", "cdevansh043")
     next_race, last_race = f1.get("next_race"), f1.get("last_race")
     season = f1.get("season", datetime.now(timezone.utc).year)
     drivers = f1.get("driver_standings", [])[:3]
@@ -590,6 +660,8 @@ def build_race_control(data: dict[str, Any]) -> str:
     else:
         badge, bcol, head, sub, tag = "STANDBY", YELLOW, "Awaiting FIA Calendar", "Timing feed refreshes every 6h", "RACE CONTROL"
 
+    c1, c2, c3, cw = 34, 418, 802, 364
+
     podium = []
     if last_race and last_race.get("podium"):
         for idx, p in enumerate(last_race["podium"][:3]):
@@ -597,12 +669,12 @@ def build_race_control(data: dict[str, Any]) -> str:
             tc = team_color(p.get("team", ""))
             pc = YELLOW if idx == 0 else (TEXT if idx == 1 else "#cd7f32")
             podium.append(
-                f'<rect x="34" y="{y - 16}" width="320" height="24" rx="4" fill="{BG_CARD}"/>'
-                f'<rect x="34" y="{y - 16}" width="4" height="24" rx="2" fill="{tc}"/>'
-                f'<text x="52" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{pc}">P{p["pos"]}</text>'
-                f'<text x="82" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT}">{esc(p["code"])}</text>'
-                f'<text x="122" y="{y}" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_DIM}">{esc(trunc(p.get("team", ""), 16))}</text>'
-                f'<text x="342" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{TEXT}">{esc(trunc(p.get("time", ""), 13))}</text>'
+                f'<rect x="{c1}" y="{y - 16}" width="{cw}" height="24" rx="4" fill="{BG_CARD}"/>'
+                f'<rect x="{c1}" y="{y - 16}" width="4" height="24" rx="2" fill="{tc}"/>'
+                f'<text x="{c1 + 18}" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{pc}">P{esc(p["pos"])}</text>'
+                f'<text x="{c1 + 48}" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT}">{esc(p["code"])}</text>'
+                f'<text x="{c1 + 92}" y="{y}" font-family="{FONT_SANS}" font-size="11.5" fill="{TEXT_DIM}">{esc(trunc(p.get("team", ""), 16))}</text>'
+                f'<text x="{c1 + cw - 12}" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{TEXT}">{esc(trunc(p.get("time", ""), 13))}</text>'
             )
 
     wdc = []
@@ -611,75 +683,50 @@ def build_race_control(data: dict[str, Any]) -> str:
         for idx, d in enumerate(drivers):
             y = 148 + idx * 30
             tc = team_color(d.get("team", ""))
-            bw = max(8.0, 88.0 * float(d.get("points", 0)) / mp)
+            bw = max(8.0, 110.0 * float(d.get("points", 0)) / mp)
             wdc.append(
-                f'<rect x="372" y="{y - 16}" width="318" height="24" rx="4" fill="{BG_CARD}"/>'
-                f'<rect x="372" y="{y - 16}" width="4" height="24" rx="2" fill="{tc}"/>'
-                f'<text x="390" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT_DIM}">{d["pos"]}</text>'
-                f'<text x="412" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT}">{esc(d["code"])}</text>'
-                f'<rect x="458" y="{y - 9}" width="88" height="8" rx="4" fill="#090d14"/>'
-                f'<rect x="458" y="{y - 9}" width="{bw:.1f}" height="8" rx="4" fill="{tc}"/>'
-                f'<text x="678" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT}">{int(d["points"])} <tspan fill="{TEXT_MUTED}" font-size="9">PTS</tspan></text>'
+                f'<rect x="{c2}" y="{y - 16}" width="{cw}" height="24" rx="4" fill="{BG_CARD}"/>'
+                f'<rect x="{c2}" y="{y - 16}" width="4" height="24" rx="2" fill="{tc}"/>'
+                f'<text x="{c2 + 18}" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT_DIM}">{esc(d["pos"])}</text>'
+                f'<text x="{c2 + 40}" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT}">{esc(d["code"])}</text>'
+                f'<rect x="{c2 + 90}" y="{y - 9}" width="110" height="8" rx="4" fill="#090d14"/>'
+                f'<rect x="{c2 + 90}" y="{y - 9}" width="{bw:.1f}" height="8" rx="4" fill="{tc}"/>'
+                f'<text x="{c2 + cw - 12}" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT}">{int(d["points"])} <tspan fill="{TEXT_MUTED}" font-size="9">PTS</tspan></text>'
             )
 
     wcc = []
     for idx, c in enumerate(constructors):
-        x = 34 + idx * 222
+        y = 148 + idx * 30
         tc = team_color(c.get("name", ""))
         wcc.append(
-            f'<rect x="{x}" y="242" width="212" height="32" rx="6" fill="#080c14" stroke="{BORDER}"/>'
-            f'<rect x="{x}" y="242" width="4" height="32" rx="2" fill="{tc}"/>'
-            f'<text x="{x + 14}" y="262" font-family="{FONT_MONO}" font-size="11" font-weight="800" fill="{TEXT}">P{c["pos"]} {esc(trunc(c["name"].upper(), 10))}</text>'
-            f'<text x="{x + 200}" y="262" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{tc}">{int(c["points"])}</text>'
+            f'<rect x="{c3}" y="{y - 16}" width="{cw}" height="24" rx="4" fill="{BG_CARD}"/>'
+            f'<rect x="{c3}" y="{y - 16}" width="4" height="24" rx="2" fill="{tc}"/>'
+            f'<text x="{c3 + 18}" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT_DIM}">P{esc(c["pos"])}</text>'
+            f'<text x="{c3 + 54}" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="800" fill="{TEXT}">{esc(trunc(c["name"].upper(), 18))}</text>'
+            f'<text x="{c3 + cw - 12}" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{tc}">{int(c["points"])} <tspan fill="{TEXT_MUTED}" font-size="9">PTS</tspan></text>'
         )
 
-    pushed = [r for r in repos if r.get("name", "").lower() != user.lower()][:5]
-    sec_cols = [PURPLE, GREEN, CYAN, YELLOW, RED_BRIGHT]
-    sec_lbls = ["S1 PB", "S2 FAST", "S3 OK", "PIT", "STINT"]
-    prows = []
-    for idx, r in enumerate(pushed):
-        y = 92 + idx * 38
-        lang = r.get("language") or "Code"
-        lc, sc, sl = LANG_COLORS.get(lang, LANG_COLORS["Other"]), sec_cols[idx % 5], sec_lbls[idx % 5]
-        prows.append(
-            f'<rect x="742" y="{y - 19}" width="422" height="31" rx="6" fill="{BG_CARD}" stroke="{BORDER}"/>'
-            f'<rect x="742" y="{y - 19}" width="4" height="31" rx="2" fill="{lc}"/>'
-            f'<text x="756" y="{y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{TEXT_MUTED}">0{idx + 1}</text>'
-            f'<text x="782" y="{y}" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{TEXT}">{esc(trunc(r.get("name", ""), 21))}</text>'
-            f'<text x="988" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{lc}">{esc(trunc(lang, 10))}</text>'
-            f'<text x="1084" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{TEXT_DIM}">{esc((r.get("pushed_at") or "")[:10])}</text>'
-            f'<rect x="1096" y="{y - 12}" width="58" height="17" rx="4" fill="{sc}" fill-opacity="0.16" stroke="{sc}" stroke-width="0.8"/>'
-            f'<text x="1125" y="{y}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{sc}">{sl}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 308" width="1200" height="308" role="img" aria-label="Race Control and Timing Tower">
-  {shared_defs("rc")}
-  <rect width="1200" height="308" rx="14" fill="url(#rc-carbon)" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>
-  <rect x="18" y="18" width="690" height="272" rx="12" fill="{BG_PANEL}" stroke="{BORDER}"/>
-  <rect x="18" y="18" width="690" height="4" rx="2" fill="{YELLOW}"/>
-  <circle cx="38" cy="43" r="4" fill="{RED}"><animate attributeName="opacity" values="1;0.2;1" dur="1.3s" repeatCount="indefinite"/></circle>
+    css = blink_css("rc")
+    title = "Race Control: next Grand Prix and championship standings"
+    desc = (
+        f"{tag}: {head}, {sub}. Status {badge}. "
+        f"Last podium, top 3 drivers and top 3 constructors of the {season} Formula 1 season from Jolpica."
+    )
+    body = f"""  {shared_defs("rc")}
+  <rect width="1200" height="250" rx="14" fill="url(#rc-carbon)" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>
+  <rect x="18" y="18" width="1164" height="214" rx="12" fill="{BG_PANEL}" stroke="{BORDER}"/>
+  <rect x="18" y="18" width="1164" height="4" rx="2" fill="{YELLOW}"/>
+  <circle class="rc-blink" style="--lo:.2;animation-duration:1.3s" cx="38" cy="43" r="4" fill="{RED}"/>
   <text x="50" y="47" font-family="{FONT_MONO}" font-size="11.2" font-weight="800" fill="{YELLOW}" letter-spacing="1.6">{esc(tag)}</text>
-  <rect x="576" y="31" width="114" height="22" rx="5" fill="{bcol}" fill-opacity="0.16" stroke="{bcol}"/>
-  <text x="633" y="46" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="800" fill="{bcol}">{esc(badge)}</text>
+  <rect x="1048" y="31" width="118" height="22" rx="5" fill="{bcol}" fill-opacity="0.16" stroke="{bcol}"/>
+  <text x="1107" y="46" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="800" fill="{bcol}">{esc(badge)}</text>
   <text x="34" y="80" font-family="{FONT_SANS}" font-size="25" font-weight="900" font-style="italic" fill="{TEXT}">{esc(head)}</text>
   <text x="34" y="100" font-family="{FONT_MONO}" font-size="11" fill="{TEXT_DIM}">{esc(sub)}</text>
-  <text x="34" y="124" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.2">LAST PODIUM ({esc(season)})</text>
-  <text x="372" y="124" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.2">WDC TOP 3 ({esc(season)})</text>
-  {"".join(podium)}{"".join(wdc)}
-  <text x="34" y="233" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.3">CONSTRUCTORS CHAMPIONSHIP</text>
-  {"".join(wcc)}
-  <rect x="724" y="18" width="458" height="272" rx="12" fill="{BG_PANEL}" stroke="{BORDER}"/>
-  <rect x="724" y="18" width="458" height="4" rx="2" fill="{GREEN}"/>
-  <text x="742" y="47" font-family="{FONT_MONO}" font-size="11.2" font-weight="800" fill="{GREEN}" letter-spacing="1.5">TIMING TOWER · LATEST PUSHES</text>
-  <text x="1164" y="47" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_MUTED}">LIVE GIT</text>
-  <text x="756" y="67" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">POS</text>
-  <text x="782" y="67" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">REPOSITORY</text>
-  <text x="988" y="67" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">LANG</text>
-  <text x="1084" y="67" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">PUSHED</text>
-  <text x="1125" y="67" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">SEC</text>
-  {"".join(prows)}
-</svg>
-"""
+  <text x="{c1}" y="124" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.2">LAST PODIUM ({esc(season)})</text>
+  <text x="{c2}" y="124" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.2">WDC TOP 3 ({esc(season)})</text>
+  <text x="{c3}" y="124" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{TEXT_MUTED}" letter-spacing="1.2">WCC TOP 3 ({esc(season)})</text>
+  {"".join(podium)}{"".join(wdc)}{"".join(wcc)}"""
+    return svg_root("rc", 1200, 250, title, desc, body, css)
 
 
 def build_footer(data: dict[str, Any]) -> str:
@@ -687,8 +734,8 @@ def build_footer(data: dict[str, Any]) -> str:
         f'<rect x="{c * 15}" y="{r * 15}" width="15" height="15" fill="#e6edf6" opacity="0.9"/>'
         for r in range(2) for c in range(80) if (r + c) % 2 == 0
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="Checkered Flag Footer">
-  {shared_defs("ftr")}
+    css = "@keyframes ftr-sweep{from{transform:translateX(-120px)}to{transform:translateX(1300px)}}.ftr-car{animation:ftr-sweep 7s linear infinite}"
+    body = f"""  {shared_defs("ftr")}
   <defs><clipPath id="ftr-c"><rect width="1200" height="132" rx="12"/></clipPath></defs>
   <g clip-path="url(#ftr-c)">
     <rect width="1200" height="132" fill="url(#ftr-carbon)"/>
@@ -702,13 +749,18 @@ def build_footer(data: dict[str, Any]) -> str:
     </text>
     <line x1="0" y1="95" x2="1200" y2="95" stroke="#1e2736" stroke-dasharray="10 12"/>
     <g transform="translate(0, 98)">
-      <g>{mini_side_f1(RED, 0.72)}<animateTransform attributeName="transform" type="translate" from="-120 0" to="1300 0" dur="7s" repeatCount="indefinite"/></g>
+      <g class="ftr-car">{mini_side_f1(RED, 0.72)}</g>
     </g>
     {kerb_strip(126, 1200, 6, 24)}
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="11.5" fill="none" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>
-</svg>
-"""
+  <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="11.5" fill="none" stroke="{BORDER_BRIGHT}" stroke-width="1.2"/>"""
+    return svg_root(
+        "ftr", 1200, 132,
+        "Checkered flag footer",
+        "Footer with a checkered flag strip and a red F1 car driving across. "
+        "It credits Devansh Chauhan, car number 43, and shows the last automatic sync time.",
+        body, css,
+    )
 
 
 def generate_all(data: dict[str, Any]) -> list[Path]:
@@ -722,7 +774,7 @@ def generate_all(data: dict[str, Any]) -> list[Path]:
         "sec_garage.svg": build_section_bar("s1", "01", "THE GARAGE", "SHIPPED & ACTIVE BUILDS", RED),
         "sec_telemetry.svg": build_section_bar("s2", "02", "LIVE TELEMETRY", "POWER UNIT · LAPS · TYRES", CYAN),
         "sec_grid.svg": build_section_bar("s3", "03", "STARTING GRID", "CHRONOS · MNEMOSYNE · PYTHIA", PURPLE),
-        "sec_racecontrol.svg": build_section_bar("s4", "04", "RACE CONTROL", "JOLPICA F1 · LATEST PUSHES", YELLOW),
+        "sec_racecontrol.svg": build_section_bar("s4", "04", "RACE CONTROL", "JOLPICA F1 · RACE RESULTS", YELLOW),
         "sec_stack.svg": build_section_bar("s5", "05", "PIT BOX STACK", "LANGUAGES · FRAMEWORKS · TOOLS", GREEN),
         "sec_track.svg": build_section_bar("s6", "06", "LAP CIRCUIT", "ANIMATED CONTRIBUTION SNAKE", RED_BRIGHT),
     }

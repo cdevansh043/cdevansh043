@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="PIT BOX STACK">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-labelledby="s5-t s5-d">
+  <title id="s5-t">Section 05: PIT BOX STACK</title>
+  <desc id="s5-d">Section divider 05, PIT BOX STACK. LANGUAGES · FRAMEWORKS · TOOLS.</desc>
+  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
   <defs>
     <linearGradient id="s5-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00e676"/>

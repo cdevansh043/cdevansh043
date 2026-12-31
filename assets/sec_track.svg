@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="LAP CIRCUIT">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-labelledby="s6-t s6-d">
+  <title id="s6-t">Section 06: LAP CIRCUIT</title>
+  <desc id="s6-d">Section divider 06, LAP CIRCUIT. ANIMATED CONTRIBUTION SNAKE.</desc>
+  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
   <defs>
     <linearGradient id="s6-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ff3b2f"/>

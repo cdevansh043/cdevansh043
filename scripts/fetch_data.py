@@ -33,10 +33,36 @@ def _http_get_json(url: str, token: str | None = None, timeout: int = 20) -> Any
     return json.loads(_http_get_text(url, token=token, timeout=timeout))
 
 
+_REMOVED_PROFILE_KEYS = ("followers", "following")
+_REMOVED_REPO_KEYS = ("stargazers_count", "forks_count")
+_REMOVED_CONTRIB_KEYS = ("current_streak",)
+
+
+def strip_removed_keys(data: dict[str, Any]) -> dict[str, Any]:
+    """Drop retired counters (followers, stars, forks, current streak) from a snapshot."""
+    profile = data.get("profile")
+    if isinstance(profile, dict):
+        for key in _REMOVED_PROFILE_KEYS:
+            profile.pop(key, None)
+    repos = data.get("repos")
+    if isinstance(repos, list):
+        for repo in repos:
+            if isinstance(repo, dict):
+                for key in _REMOVED_REPO_KEYS:
+                    repo.pop(key, None)
+    contrib = data.get("contributions")
+    if isinstance(contrib, dict):
+        for key in _REMOVED_CONTRIB_KEYS:
+            contrib.pop(key, None)
+    return data
+
+
 def load_cache() -> dict[str, Any]:
     if CACHE_PATH.exists():
         try:
-            return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+            loaded = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                return strip_removed_keys(loaded)
         except Exception:
             pass
     return {}
@@ -55,8 +81,6 @@ def fetch_github_profile(token: str | None) -> dict[str, Any]:
         "bio": u.get("bio") or "",
         "location": u.get("location") or "India",
         "public_repos": int(u.get("public_repos", 0)),
-        "followers": int(u.get("followers", 0)),
-        "following": int(u.get("following", 0)),
         "created_at": u.get("created_at", ""),
     }
 
@@ -80,8 +104,6 @@ def fetch_repos_and_languages(token: str | None) -> tuple[list[dict[str, Any]], 
                 "html_url": r.get("html_url", f"https://github.com/{USER}/{name}"),
                 "description": r.get("description") or "",
                 "language": r.get("language") or "Other",
-                "stargazers_count": int(r.get("stargazers_count", 0)),
-                "forks_count": int(r.get("forks_count", 0)),
                 "size": int(r.get("size", 0)),
                 "pushed_at": r.get("pushed_at", ""),
                 "created_at": r.get("created_at", ""),
@@ -167,17 +189,6 @@ def fetch_contributions() -> dict[str, Any]:
         else:
             cur = 0
 
-    # Current streak counting backwards from today (or yesterday if today is empty)
-    current_streak = 0
-    if daily:
-        idx = len(daily) - 1
-        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        if daily[idx]["date"] == today_str and daily[idx]["count"] == 0 and daily[idx]["level"] == 0:
-            idx -= 1
-        while idx >= 0 and (daily[idx]["count"] > 0 or daily[idx]["level"] > 0):
-            current_streak += 1
-            idx -= 1
-
     # Bucket into ~52 weekly totals anchored by ISO week start
     weekly_map: dict[str, int] = {}
     for d in daily:
@@ -190,7 +201,6 @@ def fetch_contributions() -> dict[str, Any]:
         "total": total,
         "active_days": active_days,
         "longest_streak": longest_streak,
-        "current_streak": current_streak,
         "peak_day_count": peak_day_count,
         "peak_day_date": peak_day_date,
         "weekly": weekly,

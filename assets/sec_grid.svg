@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="STARTING GRID">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-labelledby="s3-t s3-d">
+  <title id="s3-t">Section 03: STARTING GRID</title>
+  <desc id="s3-d">Section divider 03, STARTING GRID. CHRONOS · MNEMOSYNE · PYTHIA.</desc>
+  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
   <defs>
     <linearGradient id="s3-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#a855f7"/>

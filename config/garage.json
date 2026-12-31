@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "repo": "exhume",
+      "title": "Exhume",
+      "emoji": null,
+      "description": "Static analysis for C codebases. Extracts a call graph with tree-sitter, finds dead code and mutual recursion with NetworkX, ranks files by git churn and cyclomatic complexity, and exports one JSON file for a React + Cytoscape.js viewer.",
+      "tags": ["Python", "tree-sitter", "NetworkX", "React"],
+      "demo_url": null,
+      "badge": null
+    },
+    {
+      "repo": "f1-pit-stop-predictor",
+      "title": "F1 Pit Stop Predictor",
+      "emoji": "🏎",
+      "description": "Predicts whether an F1 driver pits on the next lap. Trained on 2023 FastF1 data and tested on 2024. XGBoost reaches PR-AUC 0.0857 against 0.0420 for a tyre-age baseline; the README calls the models weak. Built with Rao Arham Aziz.",
+      "tags": ["Python", "XGBoost", "FastF1", "scikit-learn"],
+      "demo_url": null,
+      "badge": null
+    },
+    {
+      "repo": "neural-cast",
+      "title": "Neural-Cast",
+      "emoji": null,
+      "description": "Generative Bandwidth Protocol built at the ET Gen AI Hackathon 2025. Sends 478 facial landmarks over WebSockets instead of video, under 20 Kbps against about 1,500 Kbps (about 98% reduction), and rebuilds a 3D hologram on the receiver.",
+      "tags": ["React", "Three.js", "FastAPI", "MediaPipe"],
+      "demo_url": "https://neural-cast-topaz.vercel.app",
+      "badge": { "text": "Live_Demo", "color": "0ea5e9" }
+    },
+    {
+      "repo": "ai-agent-security-fix",
+      "title": "Practice Sales Assistant (security-fixed)",
+      "emoji": null,
+      "description": "Fixed version of a practice sales assistant from the ProoV project AI Agent Security. Five weak spots, one per attack test, are closed, and all nine tests pass. A hypothetical scenario with invented data.",
+      "tags": ["Python", "AI Agent Security", "pytest"],
+      "demo_url": null,
+      "badge": null
+    },
+    {
+      "repo": "advanced-mini-complier",
+      "title": "Advanced Mini Compiler",
+      "emoji": "🚀",
+      "description": "Interpreter and compiler written in C for a custom language. Supports integers, floats, string literals, arrays, logical and compound operators, if/while/for loops, symbol table visualization, and an interactive REPL.",
+      "tags": ["C", "Lexer", "Parser", "REPL"],
+      "demo_url": null,
+      "badge": null
+    }
+  ]
+}

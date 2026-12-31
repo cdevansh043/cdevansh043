@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="THE GARAGE">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-labelledby="s1-t s1-d">
+  <title id="s1-t">Section 01: THE GARAGE</title>
+  <desc id="s1-d">Section divider 01, THE GARAGE. SHIPPED &amp; ACTIVE BUILDS.</desc>
+  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
   <defs>
     <linearGradient id="s1-g" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#e10600"/>

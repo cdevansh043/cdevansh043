@@ -2,35 +2,68 @@ name: Grand Prix F1 Profile Telemetry
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "scripts/**"
+      - "tests/**"
+      - "config/**"
       - ".github/workflows/profile.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: f1-grandprix-profile
+  group: f1-grandprix-profile-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  telemetry:
-    name: Refresh Telemetry & SVGs
+  test:
+    name: Unit Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - run: python3 scripts/update_readme.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+  telemetry:
+    name: Refresh Telemetry & SVGs
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Generate profile files
+        run: python3 scripts/update_readme.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-      - run: |
+      - name: Detect substantive changes
+        id: changes
+        run: python3 scripts/changes.py >> "$GITHUB_OUTPUT"
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/ data/ README.md
@@ -38,14 +71,19 @@ jobs:
 
   snake:
     name: Generate F1 Contribution Snake
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - uses: Platane/snk/svg-only@v3
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake.svg?color_snake=#e10600&color_dots=#0e131b,#420c0e,#801215,#be181c,#e10600
-      - uses: crazy-max/ghaction-github-pages@v4
+      - uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4.2.0
         with:
           target_branch: output
           build_dir: dist

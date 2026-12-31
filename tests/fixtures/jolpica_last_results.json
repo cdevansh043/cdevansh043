@@ -1,0 +1,145 @@
+{
+  "MRData": {
+    "xmlns": "",
+    "series": "f1",
+    "url": "https://api.jolpi.ca/ergast/f1/2026/last/results.json",
+    "limit": "30",
+    "offset": "0",
+    "total": "22",
+    "RaceTable": {
+      "season": "2026",
+      "round": "23",
+      "Races": [
+        {
+          "season": "2026",
+          "round": "23",
+          "url": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
+          "raceName": "Abu Dhabi Grand Prix",
+          "Circuit": {
+            "circuitId": "yas_marina",
+            "url": "https://en.wikipedia.org/wiki/Yas_Marina_Circuit",
+            "circuitName": "Yas Marina Circuit",
+            "Location": {
+              "lat": "24.4672",
+              "long": "54.6031",
+              "locality": "Abu Dhabi",
+              "country": "UAE"
+            }
+          },
+          "date": "2026-12-06",
+          "time": "13:00:00Z",
+          "Results": [
+            {
+              "number": "3",
+              "position": "1",
+              "positionText": "1",
+              "points": "25",
+              "Driver": {
+                "driverId": "max_verstappen",
+                "permanentNumber": "3",
+                "code": "VER",
+                "url": "http://en.wikipedia.org/wiki/Max_Verstappen",
+                "givenName": "Max",
+                "familyName": "Verstappen",
+                "dateOfBirth": "1997-09-30",
+                "nationality": "Dutch"
+              },
+              "Constructor": {
+                "constructorId": "red_bull",
+                "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing",
+                "name": "Red Bull",
+                "nationality": "Austrian"
+              },
+              "grid": "4",
+              "laps": "58",
+              "status": "Finished",
+              "Time": {
+                "millis": "5256635",
+                "time": "1:27:36.635"
+              },
+              "FastestLap": {
+                "rank": "1",
+                "lap": "36",
+                "Time": {
+                  "time": "1:27.335"
+                }
+              }
+            },
+            {
+              "number": "81",
+              "position": "2",
+              "positionText": "2",
+              "points": "18",
+              "Driver": {
+                "driverId": "piastri",
+                "permanentNumber": "81",
+                "code": "PIA",
+                "url": "http://en.wikipedia.org/wiki/Oscar_Piastri",
+                "givenName": "Oscar",
+                "familyName": "Piastri",
+                "dateOfBirth": "2001-04-06",
+                "nationality": "Australian"
+              },
+              "Constructor": {
+                "constructorId": "mclaren",
+                "url": "https://en.wikipedia.org/wiki/McLaren",
+                "name": "McLaren",
+                "nationality": "British"
+              },
+              "grid": "5",
+              "laps": "58",
+              "status": "Finished",
+              "Time": {
+                "millis": "5258307",
+                "time": "+1.672"
+              },
+              "FastestLap": {
+                "rank": "6",
+                "lap": "37",
+                "Time": {
+                  "time": "1:28.070"
+                }
+              }
+            },
+            {
+              "number": "12",
+              "position": "3",
+              "positionText": "3",
+              "points": "15",
+              "Driver": {
+                "driverId": "antonelli",
+                "permanentNumber": "12",
+                "code": "ANT",
+                "url": "https://en.wikipedia.org/wiki/Andrea_Kimi_Antonelli",
+                "givenName": "Andrea Kimi",
+                "familyName": "Antonelli",
+                "dateOfBirth": "2006-08-25",
+                "nationality": "Italian"
+              },
+              "Constructor": {
+                "constructorId": "mercedes",
+                "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One",
+                "name": "Mercedes",
+                "nationality": "German"
+              },
+              "grid": "2",
+              "laps": "58",
+              "status": "Finished",
+              "Time": {
+                "millis": "5258950",
+                "time": "+2.315"
+              },
+              "FastestLap": {
+                "rank": "8",
+                "lap": "46",
+                "Time": {
+                  "time": "1:28.226"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

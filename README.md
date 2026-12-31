@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Devansh Chauhan (#43) — Grand Prix Racecar Pit Wall"/>
+<img src="./assets/header.svg" width="100%" alt="Header banner: Devansh Chauhan, car number 43, F1 pit wall with a racecar"/>
 
 <br/>
 
@@ -8,18 +8,19 @@
 <a href="https://neural-cast-topaz.vercel.app"><img src="https://img.shields.io/badge/LIVE_DEMO-NEURAL--CAST-E10600?style=for-the-badge&logo=vercel&logoColor=white" alt="Neural-Cast Demo"/></a>
 <a href="https://github.com/cdevansh043/f1-pit-stop-predictor"><img src="https://img.shields.io/badge/ML_MODEL-PR--AUC_0.086-A855F7?style=for-the-badge&logo=python&logoColor=white" alt="F1 Pit Stop Predictor"/></a>
 <a href="https://github.com/cdevansh043/exhume"><img src="https://img.shields.io/badge/ACTIVE-EXHUME-00E676?style=for-the-badge&logo=gnubash&logoColor=07090e" alt="Exhume"/></a>
+<!--PORTFOLIO:start--><!--PORTFOLIO:end-->
 
 <br/>
 
 <p>
-  <code>CAR #43</code> &nbsp;·&nbsp; <strong>Second-year CSE (AI/ML) student from India</strong> &nbsp;·&nbsp; Building systems, compilers &amp; ML telemetry &nbsp;·&nbsp; Targeting <strong>Summer 2028 SWE / Research in Europe</strong>
+  <code>CAR #43</code> &nbsp;·&nbsp; <strong>CSE (AI/ML) student</strong> &nbsp;·&nbsp; systems &amp; ML &nbsp;·&nbsp; Targeting <strong>Summer 2028 SWE / Research in Europe</strong>
 </p>
 
 </div>
 
 ---
 
-<img src="./assets/sec_garage.svg" width="100%" alt="01 // The Garage"/>
+<img src="./assets/sec_garage.svg" width="100%" alt="Section bar: the Garage, selected projects"/>
 
 <!--GARAGE:start-->
 <table>
@@ -86,46 +87,20 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 </table>
 <!--GARAGE:end-->
 
-<details>
-<summary><strong>🗂️ View all public repositories (auto-updated)</strong></summary>
+<br/>
+
+<img src="./assets/sec_telemetry.svg" width="100%" alt="Section bar: live telemetry"/>
+<img src="./assets/telemetry.svg" width="100%" alt="Telemetry dashboard with GitHub activity gauges, language breakdown and contribution stats"/>
 
 <br/>
 
-<!--ALLREPOS:start-->
-| Repository | Stack | Description | Updated |
-| :--- | :---: | :--- | :---: |
-| [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | A supervised machine learning system that predicts the optimal lap for an F1 driver to ta… | `2026-12-31` |
-| [exhume](https://github.com/cdevansh043/exhume) | `TypeScript` | — | `2026-12-31` |
-| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-31` |
-| [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | — | `2026-12-26` |
-| [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | Just Trying 100 Days Of DSA | `2026-05-01` |
-| [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | A terminal-based traffic simulation built in C++ for a Data Structures & Algorithms (DSA)… | `2026-04-30` |
-| [neural-cast](https://github.com/cdevansh043/neural-cast) · [demo](https://neural-cast-topaz.vercel.app) | `JavaScript` | — | `2026-03-29` |
-| [100DaysOfCode](https://github.com/cdevansh043/100DaysOfCode) | `C` | Trying 100 Days Of Code 😁 | `2025-12-02` |
-| [advanced-mini-complier](https://github.com/cdevansh043/advanced-mini-complier) | `C` | — | `2025-11-30` |
-<!--ALLREPOS:end-->
-
-</details>
+<img src="./assets/sec_grid.svg" width="100%" alt="Section bar: starting grid of upcoming projects"/>
+<img src="./assets/next_grid.svg" width="100%" alt="Starting Grid of upcoming projects: Chronos is next, followed by Mnemosyne and Pythia"/>
 
 <br/>
 
-<img src="./assets/sec_telemetry.svg" width="100%" alt="02 // Live Telemetry"/>
-<img src="./assets/telemetry.svg" width="100%" alt="Live F1 Telemetry Dashboard"/>
-
-<br/>
-
-<img src="./assets/sec_grid.svg" width="100%" alt="03 // Starting Grid"/>
-<img src="./assets/next_grid.svg" width="100%" alt="Starting Grid — Chronos, Mnemosyne, Pythia"/>
-
-<br/>
-
-<img src="./assets/sec_racecontrol.svg" width="100%" alt="04 // Race Control"/>
-<img src="./assets/race_control.svg" width="100%" alt="F1 Race Control and Timing Tower"/>
-
-<details>
-<summary><strong>📡 Expand clickable links (F1 Race Control &amp; Latest Pushes)</strong></summary>
-
-<br/>
+<img src="./assets/sec_racecontrol.svg" width="100%" alt="Section bar: race control, F1 race results"/>
+<img src="./assets/race_control.svg" width="100%" alt="Race control panel with the latest F1 race results and championship standings"/>
 
 <!--F1:start-->
 **2026 Season Finale:** Abu Dhabi Grand Prix (`2026-12-06`) · Winner: **VER** (Red Bull)
@@ -133,21 +108,7 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 
 <br/>
 
-<!--REPOS:start-->
-| Pos | Repository | Primary Stack | Last Pushed |
-| :---: | :--- | :---: | :---: |
-| **P1** | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | `2026-12-31` |
-| **P2** | [exhume](https://github.com/cdevansh043/exhume) | `TypeScript` | `2026-12-31` |
-| **P3** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-31` |
-| **P4** | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | `2026-12-26` |
-| **P5** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
-<!--REPOS:end-->
-
-</details>
-
-<br/>
-
-<img src="./assets/sec_stack.svg" width="100%" alt="05 // Pit Box Stack"/>
+<img src="./assets/sec_stack.svg" width="100%" alt="Section bar: tech stack"/>
 
 <div align="center">
 
@@ -166,15 +127,15 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 
 <br/>
 
-<img src="./assets/sec_track.svg" width="100%" alt="06 // Lap Circuit"/>
+<img src="./assets/sec_track.svg" width="100%" alt="Section bar: lap circuit, contribution activity"/>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/cdevansh043/cdevansh043/output/snake.svg" width="100%" alt="Animated F1 Contribution Snake"/>
+  <img src="https://raw.githubusercontent.com/cdevansh043/cdevansh043/output/snake.svg" width="100%" alt="Animated snake eating through the GitHub contribution graph"/>
 </div>
 
 <br/>
 
-<img src="./assets/footer.svg" width="100%" alt="Checkered Flag Footer"/>
+<img src="./assets/footer.svg" width="100%" alt="Checkered flag footer banner"/>
 
 <div align="center">
 <!--UPDATED:start-->
