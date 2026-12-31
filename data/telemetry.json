@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 06:18 UTC",
+  "updated_at": "2026-12-31 14:11 UTC",
   "updated_date": "2026-12-31",
   "profile": {
     "login": "cdevansh043",
@@ -19,9 +19,37 @@
       "language": "Python",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 221,
-      "pushed_at": "2026-12-30T19:30:17Z",
+      "size": 141,
+      "pushed_at": "2026-12-31T14:11:33Z",
       "created_at": "2025-08-11T16:28:41Z",
+      "homepage": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "f1-pit-stop-predictor",
+      "html_url": "https://github.com/cdevansh043/f1-pit-stop-predictor",
+      "description": "A supervised machine learning system that predicts the optimal lap for an F1 driver to take a pit stop, trained on real telemetry data from the 2023 and 2024 Formula 1 seasons.",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 459,
+      "pushed_at": "2026-12-31T14:05:04Z",
+      "created_at": "2026-04-29T18:42:01Z",
+      "homepage": "",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "exhume",
+      "html_url": "https://github.com/cdevansh043/exhume",
+      "description": "",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 79,
+      "pushed_at": "2026-12-31T12:42:41Z",
+      "created_at": "2026-12-21T09:53:40Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -33,8 +61,8 @@
       "language": "C++",
       "stargazers_count": 0,
       "forks_count": 0,
-      "size": 16,
-      "pushed_at": "2026-12-29T14:33:13Z",
+      "size": 17,
+      "pushed_at": "2026-12-31T06:54:42Z",
       "created_at": "2026-11-22T11:23:28Z",
       "homepage": "",
       "archived": false,
@@ -50,20 +78,6 @@
       "size": 49,
       "pushed_at": "2026-12-26T08:06:09Z",
       "created_at": "2026-12-26T06:58:57Z",
-      "homepage": "",
-      "archived": false,
-      "topics": []
-    },
-    {
-      "name": "exhume",
-      "html_url": "https://github.com/cdevansh043/exhume",
-      "description": "",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "size": 9,
-      "pushed_at": "2026-12-24T11:59:58Z",
-      "created_at": "2026-12-21T09:53:40Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -92,20 +106,6 @@
       "size": 10,
       "pushed_at": "2026-04-30T07:19:41Z",
       "created_at": "2026-04-30T07:05:55Z",
-      "homepage": "",
-      "archived": false,
-      "topics": []
-    },
-    {
-      "name": "f1-pit-stop-predictor",
-      "html_url": "https://github.com/cdevansh043/f1-pit-stop-predictor",
-      "description": "A supervised machine learning system that predicts the optimal lap for an F1 driver to take a pit stop, trained on real telemetry data from the 2023 and 2024 Formula 1 seasons.",
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "size": 459,
-      "pushed_at": "2026-04-29T18:46:27Z",
-      "created_at": "2026-04-29T18:42:01Z",
       "homepage": "",
       "archived": false,
       "topics": []
@@ -154,19 +154,20 @@
     }
   ],
   "languages": {
-    "C++": 32189,
-    "CMake": 512,
-    "Python": 87585,
-    "HTML": 14874,
+    "Python": 103068,
+    "TypeScript": 31275,
+    "CSS": 7151,
+    "HTML": 15184,
+    "C++": 33166,
+    "CMake": 540,
     "C": 307818,
-    "JavaScript": 14585,
-    "CSS": 878
+    "JavaScript": 14585
   },
   "contributions": {
-    "total": 194,
-    "active_days": 55,
+    "total": 211,
+    "active_days": 56,
     "longest_streak": 15,
-    "current_streak": 0,
+    "current_streak": 1,
     "peak_day_count": 28,
     "peak_day_date": "2026-05-01",
     "weekly": [
@@ -372,11 +373,11 @@
       },
       {
         "week": "2026-12-21",
-        "count": 52
+        "count": 53
       },
       {
         "week": "2026-12-28",
-        "count": 3
+        "count": 19
       }
     ],
     "days_tracked": 369

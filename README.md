@@ -24,14 +24,33 @@
 <!--GARAGE:start-->
 <table>
 <tr>
+<td width="50%" valign="top">
 
+### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/PR--AUC-0.086-A855F7?style=flat-square&labelColor=0e131b)
+
+Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 for a tyre-age baseline. Team project.
+
+`Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-12-31`
+
+</td>
+<td width="50%" valign="top">
+
+### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
+
+Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
+
+`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-31`
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### 📦 [DCP](https://github.com/cdevansh043/DCP) &nbsp; ![badge](https://img.shields.io/badge/STATUS-ACTIVE-00E676?style=flat-square&labelColor=0e131b)
 
 daily coding problems 😭
 
-`C++` &nbsp;·&nbsp; `2026-12-29`
+`C++` &nbsp;·&nbsp; `2026-12-31`
 
 </td>
 <td width="50%" valign="top">
@@ -47,15 +66,6 @@ Public `Python` repository — updated `2026-12-26`.
 <tr>
 <td width="50%" valign="top">
 
-### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
-
-Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
-
-`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-24`
-
-</td>
-<td width="50%" valign="top">
-
 ### 📦 [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) &nbsp; ![badge](https://img.shields.io/badge/STACK-C-9FB4CC?style=flat-square&labelColor=0e131b)
 
 Just Trying 100 Days Of DSA
@@ -63,8 +73,6 @@ Just Trying 100 Days Of DSA
 `C` &nbsp;·&nbsp; `2026-05-01`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![badge](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
@@ -72,15 +80,6 @@ Just Trying 100 Days Of DSA
 Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **Priority Queue**, and **Stack** (event log & undo) in real time.
 
 `C++` `Queues` `Priority Queue` `Stack` &nbsp;·&nbsp; `2026-04-30`
-
-</td>
-<td width="50%" valign="top">
-
-### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/PR--AUC-0.086-A855F7?style=flat-square&labelColor=0e131b)
-
-Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 for a tyre-age baseline. Team project.
-
-`Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-04-29`
 
 </td>
 </tr>
@@ -95,12 +94,12 @@ Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 
 <!--ALLREPOS:start-->
 | Repository | Stack | Description | Updated |
 | :--- | :---: | :--- | :---: |
-| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-29` |
+| [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | A supervised machine learning system that predicts the optimal lap for an F1 driver to ta… | `2026-12-31` |
+| [exhume](https://github.com/cdevansh043/exhume) | `TypeScript` | — | `2026-12-31` |
+| [DCP](https://github.com/cdevansh043/DCP) | `C++` | daily coding problems 😭 | `2026-12-31` |
 | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | — | `2026-12-26` |
-| [exhume](https://github.com/cdevansh043/exhume) | `Python` | — | `2026-12-24` |
 | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | Just Trying 100 Days Of DSA | `2026-05-01` |
 | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | A terminal-based traffic simulation built in C++ for a Data Structures & Algorithms (DSA)… | `2026-04-30` |
-| [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | A supervised machine learning system that predicts the optimal lap for an F1 driver to ta… | `2026-04-29` |
 | [neural-cast](https://github.com/cdevansh043/neural-cast) · [demo](https://neural-cast-topaz.vercel.app) | `JavaScript` | — | `2026-03-29` |
 | [100DaysOfCode](https://github.com/cdevansh043/100DaysOfCode) | `C` | Trying 100 Days Of Code 😁 | `2025-12-02` |
 | [advanced-mini-complier](https://github.com/cdevansh043/advanced-mini-complier) | `C` | — | `2025-11-30` |
@@ -137,11 +136,11 @@ Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 
 <!--REPOS:start-->
 | Pos | Repository | Primary Stack | Last Pushed |
 | :---: | :--- | :---: | :---: |
-| **P1** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-29` |
-| **P2** | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | `2026-12-26` |
-| **P3** | [exhume](https://github.com/cdevansh043/exhume) | `Python` | `2026-12-24` |
-| **P4** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
-| **P5** | [city-traffic-sim-dsa](https://github.com/cdevansh043/city-traffic-sim-dsa) | `C++` | `2026-04-30` |
+| **P1** | [f1-pit-stop-predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) | `Python` | `2026-12-31` |
+| **P2** | [exhume](https://github.com/cdevansh043/exhume) | `TypeScript` | `2026-12-31` |
+| **P3** | [DCP](https://github.com/cdevansh043/DCP) | `C++` | `2026-12-31` |
+| **P4** | [ai-agent-security-fix](https://github.com/cdevansh043/ai-agent-security-fix) | `Python` | `2026-12-26` |
+| **P5** | [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) | `C` | `2026-05-01` |
 <!--REPOS:end-->
 
 </details>
@@ -179,6 +178,6 @@ Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-31 06:18 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-31 14:11 UTC**</sub>
 <!--UPDATED:end-->
 </div>
