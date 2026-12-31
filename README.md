@@ -8,7 +8,9 @@
 <a href="https://neural-cast-topaz.vercel.app"><img src="https://img.shields.io/badge/LIVE_DEMO-NEURAL--CAST-E10600?style=for-the-badge&logo=vercel&logoColor=white" alt="Neural-Cast Demo"/></a>
 <a href="https://github.com/cdevansh043/f1-pit-stop-predictor"><img src="https://img.shields.io/badge/ML_MODEL-PR--AUC_0.086-A855F7?style=for-the-badge&logo=python&logoColor=white" alt="F1 Pit Stop Predictor"/></a>
 <a href="https://github.com/cdevansh043/exhume"><img src="https://img.shields.io/badge/ACTIVE-EXHUME-00E676?style=for-the-badge&logo=gnubash&logoColor=07090e" alt="Exhume"/></a>
-<!--PORTFOLIO:start--><!--PORTFOLIO:end-->
+<!--PORTFOLIO:start-->
+
+<!--PORTFOLIO:end-->
 
 <br/>
 
@@ -27,62 +29,54 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/PR--AUC-0.086-A855F7?style=flat-square&labelColor=0e131b)
+### [Exhume](https://github.com/cdevansh043/exhume)
 
-Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 for a tyre-age baseline. Team project.
+Static analysis for C codebases. Extracts a call graph with tree-sitter, finds dead code and mutual recursion with NetworkX, ranks files by git churn and cyclomatic complexity, and exports one JSON file for a React + Cytoscape.js viewer.
 
-`Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-12-31`
+`Python` `tree-sitter` `NetworkX` `React`
 
 </td>
 <td width="50%" valign="top">
 
-### ⛏️ [Exhume](https://github.com/cdevansh043/exhume) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
+### 🏎 [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor)
 
-Legacy **C** codebase archaeology engine extracting **AST call graphs** via `tree-sitter`, with browser visualization, git history, and AI explanations in development.
+Predicts whether an F1 driver pits on the next lap. Trained on 2023 FastF1 data and tested on 2024. XGBoost reaches PR-AUC 0.0857 against 0.0420 for a tyre-age baseline; the README calls the models weak. Built with Rao Arham Aziz.
 
-`Python` `tree-sitter` `C` `Static Analysis` &nbsp;·&nbsp; `2026-12-31`
+`Python` `XGBoost` `FastF1` `scikit-learn`
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 📦 [DCP](https://github.com/cdevansh043/DCP) &nbsp; ![badge](https://img.shields.io/badge/STATUS-ACTIVE-00E676?style=flat-square&labelColor=0e131b)
+### [Neural-Cast](https://github.com/cdevansh043/neural-cast) &nbsp; ![Live_Demo](https://img.shields.io/badge/Live_Demo-0ea5e9?style=flat-square&labelColor=0e131b)
 
-daily coding problems 😭
+Generative Bandwidth Protocol built at the ET Gen AI Hackathon 2025. Sends 478 facial landmarks over WebSockets instead of video, under 20 Kbps against about 1,500 Kbps (about 98% reduction), and rebuilds a 3D hologram on the receiver.
 
-`C++` &nbsp;·&nbsp; `2026-12-31`
+`React` `Three.js` `FastAPI` `MediaPipe` &nbsp;·&nbsp; <a href="https://neural-cast-topaz.vercel.app">Live demo →</a>
 
 </td>
 <td width="50%" valign="top">
 
-### 📦 [Ai Agent Security Fix](https://github.com/cdevansh043/ai-agent-security-fix) &nbsp; ![badge](https://img.shields.io/badge/STATUS-NEW-00E5FF?style=flat-square&labelColor=0e131b)
+### [Practice Sales Assistant (security-fixed)](https://github.com/cdevansh043/ai-agent-security-fix)
 
-Public `Python` repository — updated `2026-12-26`.
+Fixed version of a practice sales assistant from the ProoV project AI Agent Security. Five weak spots, one per attack test, are closed, and all nine tests pass. A hypothetical scenario with invented data.
 
-`Python` &nbsp;·&nbsp; `2026-12-26`
+`Python` `AI Agent Security` `pytest`
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 📦 [100DaysOfDSA](https://github.com/cdevansh043/100DaysOfDSA) &nbsp; ![badge](https://img.shields.io/badge/STACK-C-9FB4CC?style=flat-square&labelColor=0e131b)
+### 🚀 [Advanced Mini Compiler](https://github.com/cdevansh043/advanced-mini-complier)
 
-Just Trying 100 Days Of DSA
+Interpreter and compiler written in C for a custom language. Supports integers, floats, string literals, arrays, logical and compound operators, if/while/for loops, symbol table visualization, and an interactive REPL.
 
-`C` &nbsp;·&nbsp; `2026-05-01`
-
-</td>
-<td width="50%" valign="top">
-
-### 🚦 [City Traffic Simulator](https://github.com/cdevansh043/city-traffic-sim-dsa) &nbsp; ![badge](https://img.shields.io/badge/DSA-C++-FF2D75?style=flat-square&labelColor=0e131b)
-
-Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **Priority Queue**, and **Stack** (event log & undo) in real time.
-
-`C++` `Queues` `Priority Queue` `Stack` &nbsp;·&nbsp; `2026-04-30`
+`C` `Lexer` `Parser` `REPL`
 
 </td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 <!--GARAGE:end-->
@@ -139,6 +133,6 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 
 <div align="center">
 <!--UPDATED:start-->
-<sub>Telemetry last synced: **2026-12-31 14:11 UTC**</sub>
+<sub>Telemetry last synced: **2026-12-31 15:54 UTC**</sub>
 <!--UPDATED:end-->
 </div>
