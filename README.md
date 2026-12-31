@@ -6,7 +6,7 @@
 
 <a href="https://www.linkedin.com/in/itsdevansh/"><img src="https://img.shields.io/badge/LINKEDIN-ITSDEVANSH-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://neural-cast-topaz.vercel.app"><img src="https://img.shields.io/badge/LIVE_DEMO-NEURAL--CAST-E10600?style=for-the-badge&logo=vercel&logoColor=white" alt="Neural-Cast Demo"/></a>
-<a href="https://github.com/cdevansh043/f1-pit-stop-predictor"><img src="https://img.shields.io/badge/ML_MODEL-0.994_ROC--AUC-A855F7?style=for-the-badge&logo=python&logoColor=white" alt="F1 Pit Stop Predictor"/></a>
+<a href="https://github.com/cdevansh043/f1-pit-stop-predictor"><img src="https://img.shields.io/badge/ML_MODEL-PR--AUC_0.086-A855F7?style=for-the-badge&logo=python&logoColor=white" alt="F1 Pit Stop Predictor"/></a>
 <a href="https://github.com/cdevansh043/exhume"><img src="https://img.shields.io/badge/ACTIVE-EXHUME-00E676?style=for-the-badge&logo=gnubash&logoColor=07090e" alt="Exhume"/></a>
 
 <br/>
@@ -76,9 +76,9 @@ Terminal-based urban traffic & emergency dispatch engine combining **Queue**, **
 </td>
 <td width="50%" valign="top">
 
-### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/ROC--AUC-0.994-A855F7?style=flat-square&labelColor=0e131b)
+### 🏎️ [F1 Pit Stop Predictor](https://github.com/cdevansh043/f1-pit-stop-predictor) &nbsp; ![badge](https://img.shields.io/badge/PR--AUC-0.086-A855F7?style=flat-square&labelColor=0e131b)
 
-Supervised **XGBoost** classifier predicting optimal pit laps across **51,472 laps** and **46 Grand Prix** weekends (2023–24 telemetry). Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`).
+Next-lap pit prediction, trained on 2023, tested on 2024. PR-AUC 0.086 vs 0.042 for a tyre-age baseline. Team project.
 
 `Python` `XGBoost` `Telemetry` `Scikit-Learn` &nbsp;·&nbsp; `2026-04-29`
 

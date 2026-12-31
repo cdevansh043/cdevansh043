@@ -238,7 +238,7 @@ def build_header(data: dict[str, Any]) -> str:
 
     radios = [
         "&gt; BOX BOX: EXCAVATING LEGACY C WITH EXHUME [TREE-SITTER]",
-        "&gt; TELEMETRY: F1 PIT STOP PREDICTOR · 0.994 ROC-AUC (51,472 LAPS)",
+        "&gt; TELEMETRY: F1 PIT STOP PREDICTOR · PR-AUC 0.086 VS 0.042 BASELINE",
         "&gt; STARTING GRID: CHRONOS · MNEMOSYNE · PYTHIA",
         "&gt; OBJECTIVE: SUMMER 2028 SWE / RESEARCH · EUROPE",
     ]

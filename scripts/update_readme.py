@@ -43,11 +43,10 @@ GARAGE_OVERRIDES: dict[str, dict[str, Any]] = {
     "f1-pit-stop-predictor": {
         "title": "🏎️ F1 Pit Stop Predictor",
         "description": (
-            "Supervised **XGBoost** classifier predicting optimal pit laps across "
-            "**51,472 laps** and **46 Grand Prix** weekends (2023–24 telemetry). "
-            "Pit-class F1 `~0.82`, top driver: `lap_time_delta` (`0.521`)."
+            "Next-lap pit prediction, trained on 2023, tested on 2024. "
+            "PR-AUC 0.086 vs 0.042 for a tyre-age baseline. Team project."
         ),
-        "badge": ("ROC--AUC-0.994", "A855F7"),
+        "badge": ("PR--AUC-0.086", "A855F7"),
         "tags": ["Python", "XGBoost", "Telemetry", "Scikit-Learn"],
     },
     "neural-cast": {
